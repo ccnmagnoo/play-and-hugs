@@ -18,7 +18,7 @@ descripcion = "Energía, clima y salud: ¿cuánto sabe tu equipo sobre un hospit
 logos = ["/img/logo-demo.svg"]
 orden = 7
 # Equipos sugeridos por servicio; cámbialos según quiénes asistan al taller.
-equipos = ["Equipo Urgencia", "Equipo Pabellón", "Equipo Gestión"]
+equipos = ["Equipo Jeringa", "Equipo Nocturno", "Trauma Team" ]
 instrucciones = [
   "Cada equipo responde una pregunta por turno.",
   "Tienen 40 segundos para conversar y elegir una alternativa.",
