@@ -11,7 +11,7 @@ subtitulo = "¿Cómo usamos la energía?"
 descripcion = "Descubramos qué tenemos en común. ¡Nadie se equivoca!"
 logos = ["/img/logo-demo.svg"]
 orden = 6
-equipos = ["Equipo Sol", "Equipo Viento"]   # opcional: compiten prediciendo
+equipos = ["Equipo Sol", "Equipo Viento", "Equipo Tierra","Equipo Agua"]   # opcional: compiten prediciendo
 instrucciones = [
   "Leemos la frase: quien se identifica, se pone de pie.",
   "Antes de pararse, cada equipo predice qué parte del grupo lo hará.",
@@ -36,7 +36,7 @@ categoria = "hogar"
 dato = "Aunque no cargue nada, algunos cargadores siguen consumiendo un poco."
 
 [[afirmaciones]]
-texto = "En tu casa la tele queda en espera (con la luz roja) toda la noche."
+texto = "En la casa la tele queda prendida aún cuando nadie la mira."
 imagen = "/img/television.svg"
 categoria = "hogar"
 
@@ -46,12 +46,12 @@ imagen = "/img/bici.svg"
 categoria = "transporte"
 
 [[afirmaciones]]
-texto = "En tu casa se cocina o se calienta el agua con gas licuado."
-imagen = "/img/gas-licuado.svg"
+texto = "En la casa se almacena el agua caliente en termo."
+imagen = "/img/hervidor.svg"
 categoria = "hogar"
 
 [[afirmaciones]]
-texto = "Alguna vez revisaste cuántos kWh dice tu boleta de la luz."
+texto = "Sabes cuanta energía consumes en tu hogar viendo la boleta de la luz."
 imagen = "/img/boleta-luz.svg"
 categoria = "consumo"
 bonus = 2
@@ -62,7 +62,7 @@ imagen = "/img/ampolleta-led.svg"
 categoria = "consumo"
 
 [[afirmaciones]]
-texto = "Te has duchado más de 10 minutos esta semana."
+texto = "Se han duchado por más de 10 minutos cada vez."
 imagen = "/img/calefont.svg"
 categoria = "hogar"
 
