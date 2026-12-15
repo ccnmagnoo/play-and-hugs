@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ede9fe"/><stop offset="1" stop-color="#6d28d9"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<g fill="#e2e8f0" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="132" cy="92" r="32"/><circle cx="178" cy="68" r="40"/><circle cx="226" cy="92" r="30"/></g><g fill="#e2e8f0"><circle cx="132" cy="92" r="29"/><circle cx="178" cy="68" r="37"/><circle cx="226" cy="92" r="27"/><rect x="132" y="80" width="94" height="40"/></g>
+<text x="178" y="98" font-family="Arial Black, Arial" font-size="30" text-anchor="middle" fill="#1e293b">GEI</text>
+<path d="M178 128 q-8 9 0 18 q8 9 0 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="110" y="165" width="170" height="185" rx="22" fill="#a78bfa" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="195" cy="168" r="34" fill="#f8fafc" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#1e293b" stroke-width="5" stroke-linecap="round"><line x1="195" y1="168" x2="214" y2="152"/></g>
+<rect x="140" y="225" width="44" height="100" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="146" y="270" width="32" height="50" rx="6" fill="#facc15"/>
+<g fill="#ede9fe" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><circle cx="240" cy="245" r="14"/><circle cx="240" cy="295" r="14"/></g>
+<path d="M280 290 C330 290 340 240 310 220" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+<path d="M280 290 C330 290 340 240 310 220" fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round"/>
+</svg>

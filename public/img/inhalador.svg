@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<g fill="#fff" opacity=".9"><circle cx="82" cy="292" r="26"/><circle cx="55" cy="262" r="18"/><circle cx="52" cy="318" r="16"/><circle cx="28" cy="290" r="12"/></g>
+<rect x="205" y="58" width="62" height="160" rx="24" fill="#cbd5e1" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="214" y="72" width="14" height="120" rx="7" fill="#fff" opacity=".7"/>
+<path d="M190 170 H282 V330 Q282 350 262 350 H200 Q190 350 190 340Z" fill="#3b82f6" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M190 255 H105 Q95 255 95 265 V325 Q95 335 105 335 H190Z" fill="#60a5fa" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="100" cy="295" rx="8" ry="26" fill="#1e293b"/>
+<rect x="215" y="195" width="42" height="10" rx="5" fill="#1e40af"/>
+</svg>

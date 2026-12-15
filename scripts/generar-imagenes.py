@@ -368,6 +368,112 @@ IMAGES['turbina'] = svg('#e0f2fe', '#0d9488', f'''
 {turbine(175, 145, 1.0, 15)}
 <path d="M0 362 Q120 330 250 358 T400 350 V400 H0Z" fill="#22c55e"/>''')
 
+# ================================================================ SALUD / HOSPITALES
+def green_cross(cx, cy, k=1.0, fill='#22c55e'):
+    """Cruz verde (en vez de la cruz roja, que es un emblema protegido)."""
+    a, b = 14 * k, 42 * k
+    return (f'<path d="M{cx - a} {cy - b} H{cx + a} V{cy - a} H{cx + b} V{cy + a} H{cx + a} V{cy + b} H{cx - a} '
+            f'V{cy + a} H{cx - b} V{cy - a} H{cx - a}Z" fill="{fill}" {S6}/>')
+
+
+def windows(x0, y0, cols, rows, dx=34, dy=40, w=22, h=24, fill='#7dd3fc'):
+    return ''.join(f'<rect x="{x0 + c * dx}" y="{y0 + r * dy}" width="{w}" height="{h}" rx="4" fill="{fill}" {S6}/>'
+                   for r in range(rows) for c in range(cols))
+
+
+def hospital(roof=''):
+    return f'''
+<rect x="60" y="150" width="280" height="205" rx="8" fill="#f8fafc" {S}/>
+{roof}
+<rect x="145" y="78" width="110" height="277" rx="8" fill="#f1f5f9" {S}/>
+<circle cx="200" cy="130" r="38" fill="#fff" {S6}/>
+{green_cross(200, 130, 0.7)}
+{windows(78, 175, 2, 3)}{windows(270, 175, 2, 3)}
+{windows(160, 190, 2, 2, dx=56)}
+<rect x="172" y="285" width="56" height="70" rx="6" fill="#7dd3fc" {S6}/>
+<line x1="200" y1="285" x2="200" y2="355" stroke="{INK}" stroke-width="5"/>'''
+
+
+IMAGES['hospital'] = svg('#d1fae5', '#047857', f'''
+{hospital()}
+<circle cx="42" cy="330" r="30" fill="#22c55e" {S6}/><rect x="38" y="345" width="8" height="20" fill="#92400e"/>
+<circle cx="360" cy="325" r="34" fill="#4ade80" {S6}/><rect x="356" y="345" width="8" height="20" fill="#92400e"/>''')
+
+panels_roof = ''.join(f'<path d="M{x} 150 l14 -26 h46 l-14 26Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/>' for x in (66, 280))
+IMAGES['hospital-solar'] = svg('#fef9c3', '#0f766e', f'''
+<circle cx="92" cy="82" r="30" fill="#facc15" {S6}/>
+{hospital(panels_roof)}
+<rect x="282" y="282" width="78" height="54" rx="10" fill="#22c55e" {S6}/>
+<rect x="360" y="299" width="8" height="20" rx="3" fill="{INK}"/>
+{bolt(321, 309, 0.55, '#fff')}''')
+
+IMAGES['pabellon'] = svg('#ccfbf1', '#0f766e', f'''
+<line x1="200" y1="0" x2="200" y2="60" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>
+<line x1="200" y1="0" x2="200" y2="60" stroke="#94a3b8" stroke-width="6"/>
+<path d="M120 135 L280 135 L340 300 L60 300Z" fill="#fef9c3" opacity=".45"/>
+<ellipse cx="200" cy="100" rx="95" ry="40" fill="#e2e8f0" {S}/>
+<g fill="#fde047" {S6}><circle cx="160" cy="105" r="13"/><circle cx="200" cy="112" r="13"/><circle cx="240" cy="105" r="13"/><circle cx="200" cy="85" r="11"/></g>
+<rect x="70" y="270" width="260" height="34" rx="12" fill="#14b8a6" {S}/>
+<path d="M90 270 Q140 240 200 252 Q260 240 310 270Z" fill="#5eead4" {S6}/>
+<g stroke="{INK}" stroke-width="10" stroke-linecap="round"><line x1="200" y1="304" x2="200" y2="345"/><line x1="150" y1="350" x2="250" y2="350"/></g>''')
+
+IMAGES['inhalador'] = svg('#dbeafe', '#1d4ed8', f'''
+<g fill="#fff" opacity=".9"><circle cx="82" cy="292" r="26"/><circle cx="55" cy="262" r="18"/><circle cx="52" cy="318" r="16"/><circle cx="28" cy="290" r="12"/></g>
+<rect x="205" y="58" width="62" height="160" rx="24" fill="#cbd5e1" {S}/>
+<rect x="214" y="72" width="14" height="120" rx="7" fill="#fff" opacity=".7"/>
+<path d="M190 170 H282 V330 Q282 350 262 350 H200 Q190 350 190 340Z" fill="#3b82f6" {S}/>
+<path d="M190 255 H105 Q95 255 95 265 V325 Q95 335 105 335 H190Z" fill="#60a5fa" {S}/>
+<ellipse cx="100" cy="295" rx="8" ry="26" fill="{INK}"/>
+<rect x="215" y="195" width="42" height="10" rx="5" fill="#1e40af"/>''')
+
+def bin_(x, color, symbol):
+    return (f'<path d="M{x} 175 H{x + 96} L{x + 86} 345 H{x + 10}Z" fill="{color}" {S}/>'
+            f'<rect x="{x - 8}" y="155" width="112" height="24" rx="8" fill="{color}" {S}/>'
+            f'<rect x="{x + 34}" y="143" width="28" height="14" rx="5" fill="{INK}"/>{symbol}')
+
+syringe = f'''<g transform="rotate(-35 282 258)"><rect x="250" y="248" width="56" height="20" rx="4" fill="#fff" {S6}/><line x1="306" y1="258" x2="330" y2="258" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><line x1="228" y1="258" x2="250" y2="258" stroke="{INK}" stroke-width="8"/><line x1="228" y1="246" x2="228" y2="270" stroke="{INK}" stroke-width="6" stroke-linecap="round"/></g>'''
+bio = ''.join(f'<circle cx="{200 + 15 * dx}" cy="{255 + 15 * dy}" r="15" fill="none" stroke="#fff" stroke-width="6"/>' for dx, dy in ((0, -1), (-0.87, 0.5), (0.87, 0.5)))
+leaf_small = f'<path d="M70 285 C70 245 95 228 125 228 C125 262 100 285 70 285Z" fill="#4ade80" {S6}/><path d="M74 281 L112 243" stroke="{INK}" stroke-width="4"/>'
+IMAGES['residuos-clinicos'] = svg('#fef3c7', '#b45309', f'''
+{bin_(45, '#64748b', leaf_small)}
+{bin_(152, '#dc2626', bio)}
+{bin_(259, '#facc15', syringe)}''')
+
+IMAGES['anestesia'] = svg('#ede9fe', '#6d28d9', f'''
+<g fill="#e2e8f0" {S6}><circle cx="132" cy="92" r="32"/><circle cx="178" cy="68" r="40"/><circle cx="226" cy="92" r="30"/></g><g fill="#e2e8f0"><circle cx="132" cy="92" r="29"/><circle cx="178" cy="68" r="37"/><circle cx="226" cy="92" r="27"/><rect x="132" y="80" width="94" height="40"/></g>
+<text x="178" y="98" font-family="Arial Black, Arial" font-size="30" text-anchor="middle" fill="{INK}">GEI</text>
+<path d="M178 128 q-8 9 0 18 q8 9 0 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<rect x="110" y="165" width="170" height="185" rx="22" fill="#a78bfa" {S}/>
+<circle cx="195" cy="168" r="34" fill="#f8fafc" {S}/>
+<g stroke="{INK}" stroke-width="5" stroke-linecap="round"><line x1="195" y1="168" x2="214" y2="152"/></g>
+<rect x="140" y="225" width="44" height="100" rx="10" fill="#f8fafc" {S6}/>
+<rect x="146" y="270" width="32" height="50" rx="6" fill="#facc15"/>
+<g fill="#ede9fe" {S6}><circle cx="240" cy="245" r="14"/><circle cx="240" cy="295" r="14"/></g>
+<path d="M280 290 C330 290 340 240 310 220" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>
+<path d="M280 290 C330 290 340 240 310 220" fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round"/>''')
+
+IMAGES['monitor'] = svg('#dcfce7', '#166534', f'''
+<rect x="60" y="75" width="280" height="200" rx="22" fill="#cbd5e1" {S}/>
+<rect x="80" y="95" width="200" height="160" rx="10" fill="#052e16"/>
+<path d="M88 185 H130 L142 160 L156 215 L172 125 L186 200 L198 185 H272" fill="none" stroke="#4ade80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="250" y="128" font-family="Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle" fill="#4ade80">72</text>
+<circle cx="310" cy="120" r="12" fill="#ef4444" {S6}/>
+<g fill="#94a3b8" {S6}><circle cx="310" cy="170" r="10"/><circle cx="310" cy="210" r="10"/></g>
+<path d="M300 245 a12 12 0 1 0 20 0" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><line x1="310" y1="236" x2="310" y2="250" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>
+<rect x="185" y="275" width="30" height="50" fill="#94a3b8" {S6}/>
+<rect x="130" y="322" width="140" height="22" rx="10" fill="#64748b" {S6}/>''')
+
+IMAGES['planeta-salud'] = svg('#e0f2fe', '#0369a1', f'''
+<circle cx="190" cy="190" r="115" fill="#38bdf8" {S}/>
+<path d="M120 120 C150 95 190 110 180 140 C170 165 130 160 120 185 C105 170 100 140 120 120Z" fill="#4ade80" {S6}/>
+<path d="M205 200 C235 180 275 190 280 220 C285 255 245 280 225 260 C210 245 190 225 205 200Z" fill="#4ade80" {S6}/>
+<path d="M95 245 C112 235 135 248 128 265 C118 280 100 275 95 245Z" fill="#4ade80" {S6}/>
+<path d="M82 92 C52 160 70 310 190 315 C280 318 330 260 335 200" fill="none" stroke="{INK}" stroke-width="14" stroke-linecap="round"/>
+<path d="M82 92 C52 160 70 310 190 315 C280 318 330 260 335 200" fill="none" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+<circle cx="82" cy="84" r="11" fill="#94a3b8" {S6}/>
+<circle cx="335" cy="190" r="26" fill="#cbd5e1" {S}/><circle cx="335" cy="190" r="12" fill="#94a3b8"/>
+<path d="M300 340 C250 305 255 270 280 268 C292 267 300 278 300 285 C300 278 308 267 320 268 C345 270 350 305 300 340Z" fill="#ef4444" {S6}/>''')
+
 # Uso: python scripts/generar-imagenes.py            → todas
 #      python scripts/generar-imagenes.py turbina    → solo las nombradas
 import sys

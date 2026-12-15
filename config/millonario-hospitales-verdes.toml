@@ -1,0 +1,180 @@
+# ============================================================
+#  DESAFÍO DE ALTERNATIVAS · HOSPITALES VERDES
+#  Taller de educación energética para profesionales y equipos de
+#  salud del servicio público hospitalario, en el marco de
+#  "Salud sin Daño" y la Red Global de Hospitales Verdes y Saludables.
+#
+#  Fuentes de referencia (revisa las cifras antes del taller):
+#  - Salud sin Daño y Arup (2019): "Huella climática del sector salud".
+#  - Agenda Global para Hospitales Verdes y Saludables (10 objetivos).
+#  - OMS: nota descriptiva sobre desechos de la atención de salud.
+#  - OMS: cambio climático y salud.
+#  - Ley 21.305 sobre Eficiencia Energética (Chile, 2021).
+# ============================================================
+tipo = "alternativas"
+titulo = "Quien Quiere ser Millonario/a"
+subtitulo = "Hospitales Verdes · Equipos de salud"
+descripcion = "Energía, clima y salud: ¿cuánto sabe tu equipo sobre un hospital más verde?"
+logos = ["/img/logo-demo.svg"]
+orden = 7
+# Equipos sugeridos por servicio; cámbialos según quiénes asistan al taller.
+equipos = ["Equipo Urgencia", "Equipo Pabellón", "Equipo Gestión"]
+instrucciones = [
+  "Cada equipo responde una pregunta por turno.",
+  "Tienen 40 segundos para conversar y elegir una alternativa.",
+  "Hay un comodín 50:50 por partida. ¡Las preguntas con ★ valen más!",
+]
+
+[tema]
+primario = "#047857"
+secundario = "#0e7490"
+acento = "#facc15"
+
+[juego]
+tiempo_por_pregunta = 40   # preguntas más largas: un poco más de tiempo para conversar
+comodin_5050 = true
+puntos_base = 100
+termina_al_fallar = false
+rotar_equipos = true
+
+# ---------------------------------------------------------------- Contexto
+
+[[preguntas]]
+pregunta = "¿Qué organización internacional impulsa la Red Global de Hospitales Verdes y Saludables?"
+alternativas = ["La Organización Mundial de la Salud", "Salud sin Daño", "Greenpeace", "La Cruz Roja"]
+correcta = "B"
+imagen = "/img/hospital.svg"
+explicacion = "Salud sin Daño (Health Care Without Harm) coordina la red, que reúne a hospitales y sistemas de salud que reducen su impacto ambiental."
+
+[[preguntas]]
+pregunta = "¿Qué principio de la medicina inspira el nombre «Salud sin Daño»?"
+alternativas = ["Consentimiento informado", "Confidencialidad", "«Primero, no hacer daño» (primum non nocere)", "Triage"]
+correcta = "C"
+imagen = "/img/planeta-salud.svg"
+explicacion = "La atención de salud no debería dañar la salud de las personas ni del planeta del que dependemos."
+
+[[preguntas]]
+pregunta = "Según la Organización Mundial de la Salud, el cambio climático es…"
+alternativas = [
+  "Un problema solo ambiental",
+  "Un tema sin relación con la salud",
+  "Un beneficio para la salud",
+  "La mayor amenaza para la salud de la humanidad",
+]
+correcta = "D"
+imagen = "/img/termometro.svg"
+explicacion = "Olas de calor, enfermedades transmitidas por vectores, contaminación del aire y desastres ya afectan la demanda en los hospitales."
+
+[[preguntas]]
+pregunta = "Si el sector salud mundial fuera un país, ¿qué lugar ocuparía entre los mayores emisores de gases de efecto invernadero?"
+alternativas = ["El 1.º", "El 5.º", "El 20.º", "El 50.º"]
+correcta = "B"
+imagen = "/img/fabrica.svg"
+explicacion = "Según el informe de Salud sin Daño y Arup (2019), el sector salud genera cerca del 4,4 % de las emisiones netas mundiales."
+bonus = 2
+
+[[preguntas]]
+pregunta = "¿Cuál de estos NO es uno de los 10 objetivos de la Agenda Global para Hospitales Verdes y Saludables?"
+alternativas = ["Energía", "Residuos", "Publicidad", "Agua"]
+correcta = "C"
+imagen = "/img/reciclaje.svg"
+explicacion = "Los 10 objetivos son: liderazgo, sustancias químicas, residuos, energía, agua, transporte, alimentos, productos farmacéuticos, edificios y compras."
+
+# ---------------------------------------------------------------- Energía en el hospital
+
+[[preguntas]]
+pregunta = "En un hospital, ¿qué sistema suele consumir más energía?"
+alternativas = ["Climatización y ventilación (HVAC)", "Iluminación", "Computadores", "Ascensores"]
+correcta = "A"
+imagen = "/img/aire-acondicionado.svg"
+explicacion = "Funciona las 24 horas y en áreas críticas debe renovar el aire muchas veces por hora para controlar infecciones."
+
+[[preguntas]]
+pregunta = "¿Por qué un hospital consume más energía por metro cuadrado que un edificio de oficinas?"
+alternativas = [
+  "Porque tiene más ventanas",
+  "Porque usa ampolletas más grandes",
+  "En realidad consume lo mismo",
+  "Porque funciona 24/7 con climatización exigente y equipos críticos",
+]
+correcta = "D"
+imagen = "/img/monitor.svg"
+explicacion = "Opera día y noche, todo el año, con esterilización, lavandería, cocina, imagenología y climatización controlada."
+
+[[preguntas]]
+pregunta = "¿Qué medida ahorra energía en un pabellón quirúrgico sin poner en riesgo la seguridad del paciente?"
+alternativas = [
+  "Apagar la ventilación durante la cirugía",
+  "Reducir la ventilación cuando el pabellón está desocupado, manteniendo la presión positiva",
+  "Abrir las puertas para ventilar",
+  "Subir la temperatura a 28 °C",
+]
+correcta = "B"
+imagen = "/img/pabellon.svg"
+explicacion = "Se hace con control automático y en acuerdo con mantenimiento y el equipo de control de infecciones (IAAS)."
+
+# ---------------------------------------------------------------- Práctica clínica
+
+[[preguntas]]
+pregunta = "¿Cuál de estos gases anestésicos tiene el mayor potencial de calentamiento global?"
+alternativas = ["Sevoflurano", "Oxígeno", "Desflurano", "Aire medicinal"]
+correcta = "C"
+imagen = "/img/anestesia.svg"
+explicacion = "El desflurano tiene un efecto invernadero unas 20 veces mayor que el sevoflurano. Elegir el agente y usar bajos flujos de gas fresco reduce emisiones."
+bonus = 2
+
+[[preguntas]]
+pregunta = "En general, ¿qué tipo de inhalador tiene menor huella de carbono?"
+alternativas = [
+  "Inhalador de polvo seco",
+  "Inhalador presurizado de dosis medida (con propelente)",
+  "Todos tienen la misma huella",
+  "Ninguno genera emisiones",
+]
+correcta = "A"
+imagen = "/img/inhalador.svg"
+explicacion = "Los propelentes de los inhaladores presurizados son potentes gases de efecto invernadero. La elección siempre es clínica y según cada paciente."
+
+[[preguntas]]
+pregunta = "Según la OMS, ¿qué parte aproximada de los residuos de la atención de salud NO es peligrosa (similar a la basura domiciliaria)?"
+alternativas = ["15 %", "40 %", "85 %", "100 %"]
+correcta = "C"
+imagen = "/img/residuos-clinicos.svg"
+explicacion = "Solo cerca del 15 % es peligroso. Segregar bien evita tratar como peligroso lo que no lo es, y ahorra energía y costos."
+
+# ---------------------------------------------------------------- Acciones y gestión
+
+[[preguntas]]
+pregunta = "¿Qué tecnología aprovecha el sol para calentar el agua de duchas, cocina y lavandería del hospital?"
+alternativas = ["Panel fotovoltaico", "Aerogenerador", "Grupo electrógeno", "Colector solar térmico"]
+correcta = "D"
+imagen = "/img/sol.svg"
+explicacion = "El panel fotovoltaico genera electricidad; el colector solar térmico calienta agua directamente."
+
+[[preguntas]]
+pregunta = "Un equipo apagado pero enchufado (en modo espera)…"
+alternativas = ["No consume nada", "Puede seguir consumiendo energía", "Se carga solo", "Ahorra más que desenchufado"]
+correcta = "B"
+imagen = "/img/vampiro.svg"
+explicacion = "Revisa con mantenimiento o el equipo de ingeniería clínica qué equipos se pueden desconectar de forma segura. Los equipos críticos, nunca."
+
+[[preguntas]]
+pregunta = "¿Cómo se llama la ley chilena de 2021 que promueve la eficiencia energética?"
+alternativas = ["Ley 21.305 de Eficiencia Energética", "Ley de Tránsito", "Código Sanitario", "Ley de Presupuestos"]
+correcta = "A"
+imagen = "/img/medidor.svg"
+explicacion = "Entre otras cosas, establece la gestión de energía en grandes consumidores y en el sector público."
+
+[[preguntas]]
+pregunta = "¿Por qué un hospital necesita ser resiliente en energía frente al cambio climático?"
+alternativas = [
+  "Para gastar más energía",
+  "Para seguir atendiendo durante olas de calor, cortes de luz o desastres",
+  "Por la estética del edificio",
+  "No lo necesita",
+]
+correcta = "B"
+imagen = "/img/hospital-solar.svg"
+explicacion = "Un hospital verde también es un hospital resiliente: consume menos, tiene respaldo y puede seguir funcionando cuando más se le necesita."
+bonus = 3
+puntos = 1500
