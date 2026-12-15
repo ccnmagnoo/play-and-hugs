@@ -341,6 +341,39 @@ IMAGES['zapatilla'] = svg('#fce7f3', '#be185d', f'''
 <path d="M165 200 C165 150 120 140 120 95" fill="none" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>
 <rect x="100" y="60" width="40" height="40" rx="8" fill="#facc15" {S6}/>''')
 
-for name, content in IMAGES.items():
-    (OUT / f'{name}.svg').write_text(content, encoding='utf-8')
-print(f'{len(IMAGES)} imágenes generadas en {OUT}')
+# ---------------------------------------------------------------- turbina eólica
+def turbine(cx, cy, k, angle, light=False):
+    """Aerogenerador con buje en (cx, cy), escala k y aspas giradas `angle` grados."""
+    body = '#f8fafc' if not light else '#e2e8f0'
+    sw = max(3, round(8 * k))
+    st = f'stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"'
+    tower = (f'<path d="M{cx - 7 * k} {cy + 8 * k} L{cx + 7 * k} {cy + 8 * k} L{cx + 13 * k} {cy + 205 * k} '
+             f'L{cx - 13 * k} {cy + 205 * k}Z" fill="{body}" {st}/>')
+    nacelle = f'<rect x="{cx - 12 * k}" y="{cy - 12 * k}" width="{40 * k}" height="{22 * k}" rx="{8 * k}" fill="{body}" {st}/>'
+    blade = (f'M{cx} {cy} C{cx - 14 * k} {cy - 40 * k} {cx - 10 * k} {cy - 100 * k} {cx} {cy - 128 * k} '
+             f'C{cx + 6 * k} {cy - 100 * k} {cx + 14 * k} {cy - 50 * k} {cx} {cy}Z')
+    blades = ''.join(f'<path d="{blade}" fill="{body}" {st} transform="rotate({angle + a} {cx} {cy})"/>' for a in (0, 120, 240))
+    tip = ''.join(f'<path d="M{cx - 3 * k} {cy - 112 * k} L{cx} {cy - 128 * k} L{cx + 3 * k} {cy - 112 * k}Z" fill="#ef4444" '
+                  f'transform="rotate({angle + a} {cx} {cy})"/>' for a in (0, 120, 240))
+    hub = f'<circle cx="{cx}" cy="{cy}" r="{13 * k}" fill="#94a3b8" {st}/>'
+    return tower + nacelle + blades + tip + hub
+
+
+wind = ''.join(f'<path d="M{x} {y} q30 -14 60 0 t60 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>'
+               for x, y in ((40, 95), (60, 135), (250, 60)))
+IMAGES['turbina'] = svg('#e0f2fe', '#0d9488', f'''
+{wind}
+<path d="M0 330 Q90 280 190 315 T400 300 V400 H0Z" fill="#4ade80" {S6}/>
+{turbine(310, 205, 0.55, 40, light=True)}
+{turbine(175, 145, 1.0, 15)}
+<path d="M0 362 Q120 330 250 358 T400 350 V400 H0Z" fill="#22c55e"/>''')
+
+# Uso: python scripts/generar-imagenes.py            → todas
+#      python scripts/generar-imagenes.py turbina    → solo las nombradas
+import sys
+names = sys.argv[1:] or list(IMAGES)
+for name in names:
+    if name not in IMAGES:
+        sys.exit(f'No existe la imagen "{name}". Disponibles: {", ".join(sorted(IMAGES))}')
+    (OUT / f'{name}.svg').write_text(IMAGES[name], encoding='utf-8')
+print(f'{len(names)} imagen(es) generada(s) en {OUT}')
