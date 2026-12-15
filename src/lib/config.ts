@@ -309,7 +309,7 @@ export function getGames(): GameConfig[] {
 }
 
 export const GAME_LABELS: Record<GameType, { nombre: string; emoji: string }> = {
-  rosco: { nombre: 'Rosco del abecedario', emoji: '🔤' },
+  rosco: { nombre: 'Rosco del abecedario', emoji: '♻️' },
   alternativas: { nombre: 'Desafío de alternativas', emoji: '🏆' },
   'pasa-la-bola': { nombre: 'Pasa la bola', emoji: '⚽' },
 };

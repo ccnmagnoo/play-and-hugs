@@ -137,22 +137,22 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
         showScore={phase !== 'start'}
         extra={
           phase === 'play' && (
-            <div className="rosco-counters">
-              <span className="c-ok">✓ {counts.ok}</span>
-              <span className="c-bad">✗ {counts.bad}</span>
-              <span className="c-left">● {counts.left}</span>
-              {lap > 1 && <span className="c-lap">Vuelta {lap}</span>}
+            <div className='rosco-counters'>
+              <span className='c-ok'>✓ {counts.ok}</span>
+              <span className='c-bad'>✗ {counts.bad}</span>
+              <span className='c-left'>● {counts.left}</span>
+              {lap > 1 && <span className='c-lap'>Vuelta {lap}</span>}
             </div>
           )
         }
       />
-      <main className="stage-content">
-        <AnimatePresence mode="wait">
+      <main className='stage-content'>
+        <AnimatePresence mode='wait'>
           {phase === 'start' && (
             <StartScreen
-              key="start"
+              key='start'
               config={config}
-              emoji="🔤"
+              emoji='♻️'
               onStart={start}
               stats={`${qs.length} letras${tiempo_total ? ` · ${Math.round(tiempo_total / 60)} min` : ''}`}
             />
@@ -161,12 +161,17 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
           {phase === 'play' && (
             <motion.section
               key={`play-${round}`}
-              className="screen rosco-screen"
+              className='screen rosco-screen'
               initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 120, damping: 16 } }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                rotate: 0,
+                transition: { type: 'spring', stiffness: 120, damping: 16 },
+              }}
               exit={{ opacity: 0, scale: 1.2, filter: 'blur(12px)' }}
             >
-              <div className="rosco-wheel">
+              <div className='rosco-wheel'>
                 {qs.map((item, i) => {
                   const angle = (i / qs.length) * Math.PI * 2 - Math.PI / 2;
                   const st = status[i];
@@ -181,15 +186,22 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
                       }}
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: isCur ? 1.35 : 1, opacity: 1 }}
-                      transition={{ delay: phase === 'play' && round ? 0 : i * 0.03, type: 'spring', stiffness: 300, damping: 15 }}
+                      transition={{
+                        delay: phase === 'play' && round ? 0 : i * 0.03,
+                        type: 'spring',
+                        stiffness: 300,
+                        damping: 15,
+                      }}
                     >
                       {item.letra}
-                      {item.bonus > 1 && <span className="letter-bonus">x{item.bonus}</span>}
+                      {item.bonus > 1 && (
+                        <span className='letter-bonus'>x{item.bonus}</span>
+                      )}
                     </motion.div>
                   );
                 })}
-                <div className="rosco-center">
-                  <AnimatePresence mode="wait">
+                <div className='rosco-center'>
+                  <AnimatePresence mode='wait'>
                     <motion.div
                       key={current}
                       initial={{ scale: 0, rotate: -180, opacity: 0 }}
@@ -197,37 +209,44 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
                       exit={{ scale: 0, rotate: 180, opacity: 0 }}
                       transition={{ type: 'spring', stiffness: 200, damping: 18 }}
                     >
-                      <QuestionImage src={q.imagen} size="min(36vh, 24vw)" fallback={q.letra} />
+                      <QuestionImage
+                        src={q.imagen}
+                        size='min(36vh, 24vw)'
+                        fallback={q.letra}
+                      />
                     </motion.div>
                   </AnimatePresence>
                 </div>
               </div>
 
-              <div className="rosco-panel">
-                <AnimatePresence mode="wait">
+              <div className='rosco-panel'>
+                <AnimatePresence mode='wait'>
                   <motion.div
                     key={current}
-                    className="rosco-card glass"
+                    className='rosco-card glass'
                     initial={{ x: 120, opacity: 0, rotateY: -30 }}
                     animate={{ x: 0, opacity: 1, rotateY: 0 }}
                     exit={{ x: -120, opacity: 0, rotateY: 30 }}
                     transition={{ type: 'spring', stiffness: 180, damping: 20 }}
                   >
-                    <div className="rosco-card-head">
-                      <span className="big-letter display">{q.letra}</span>
-                      <span className="rosco-mode">
-                        {q.modo === 'empieza' ? 'Empieza con' : 'Contiene la'} <b>{q.letra}</b>
+                    <div className='rosco-card-head'>
+                      <span className='big-letter display'>{q.letra}</span>
+                      <span className='rosco-mode'>
+                        {q.modo === 'empieza' ? 'Empieza con' : 'Contiene la'}{' '}
+                        <b>{q.letra}</b>
                       </span>
                       <BonusBadge bonus={q.bonus} />
-                      {status[current] === 'passed' && <span className="tag-passed">Pasada</span>}
+                      {status[current] === 'passed' && (
+                        <span className='tag-passed'>Pasada</span>
+                      )}
                     </div>
-                    <p className="rosco-question">{q.pregunta}</p>
-                    <div className="rosco-answer-slot">
-                      <AnimatePresence mode="wait">
+                    <p className='rosco-question'>{q.pregunta}</p>
+                    <div className='rosco-answer-slot'>
+                      <AnimatePresence mode='wait'>
                         {revealed ? (
                           <motion.div
-                            key="ans"
-                            className="rosco-answer display"
+                            key='ans'
+                            className='rosco-answer display'
                             initial={{ rotateX: 90, opacity: 0 }}
                             animate={{ rotateX: 0, opacity: 1 }}
                             exit={{ rotateX: -90, opacity: 0 }}
@@ -236,8 +255,8 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
                           </motion.div>
                         ) : (
                           <motion.button
-                            key="btn"
-                            className="reveal-btn"
+                            key='btn'
+                            className='reveal-btn'
                             onClick={reveal}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
@@ -251,25 +270,27 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="rosco-actions">
-                  <button className="btn ok" onClick={() => mark('ok')}>
+                <div className='rosco-actions'>
+                  <button className='btn ok' onClick={() => mark('ok')}>
                     ✓ Acierto <kbd>Enter</kbd>
                   </button>
-                  <button className="btn pass" onClick={() => mark('passed')}>
+                  <button className='btn pass' onClick={() => mark('passed')}>
                     ↷ Pasa <kbd>Espacio</kbd>
                   </button>
-                  <button className="btn bad" onClick={() => mark('bad')}>
+                  <button className='btn bad' onClick={() => mark('bad')}>
                     ✗ Error <kbd>X</kbd>
                   </button>
                 </div>
-                <div className="rosco-footer">
-                  {tiempo_total > 0 && <TimerRing left={left} total={tiempo_total} size={92} />}
+                <div className='rosco-footer'>
                   {tiempo_total > 0 && (
-                    <button className="btn ghost" onClick={() => setPaused((p) => !p)}>
+                    <TimerRing left={left} total={tiempo_total} size={92} />
+                  )}
+                  {tiempo_total > 0 && (
+                    <button className='btn ghost' onClick={() => setPaused((p) => !p)}>
                       {paused ? '▶ Reanudar' : '⏸ Pausa'}
                     </button>
                   )}
-                  <button className="btn ghost" onClick={finish}>
+                  <button className='btn ghost' onClick={finish}>
                     ⏹ Terminar
                   </button>
                 </div>
@@ -277,9 +298,14 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
 
               <AnimatePresence>
                 {paused && (
-                  <motion.div className="pause-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    <div className="display">⏸ Pausa</div>
-                    <button className="btn big" onClick={() => setPaused(false)}>
+                  <motion.div
+                    className='pause-overlay'
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <div className='display'>⏸ Pausa</div>
+                    <button className='btn big' onClick={() => setPaused(false)}>
                       ▶ Continuar
                     </button>
                   </motion.div>
@@ -290,11 +316,15 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
 
           {phase === 'end' && (
             <FinalScreen
-              key="end"
+              key='end'
               score={score}
               homeHref={homeHref}
               onReplay={start}
-              lines={[`✓ ${counts.ok} aciertos`, `✗ ${counts.bad} errores`, `● ${counts.left} sin responder`]}
+              lines={[
+                `✓ ${counts.ok} aciertos`,
+                `✗ ${counts.bad} errores`,
+                `● ${counts.left} sin responder`,
+              ]}
             />
           )}
         </AnimatePresence>
