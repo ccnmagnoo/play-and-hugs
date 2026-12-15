@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#cffafe"/><stop offset="1" stop-color="#0891b2"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<rect x="122" y="48" width="156" height="300" rx="18" fill="#f8fafc" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="122" y1="150" x2="278" y2="150" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="245" y="82" width="12" height="46" rx="6" fill="#94a3b8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="245" y="172" width="12" height="72" rx="6" fill="#94a3b8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#38bdf8" stroke-width="6" stroke-linecap="round" transform="translate(180 100)"><line x1="0" y1="-22" x2="0" y2="22"/><line x1="-19" y1="-11" x2="19" y2="11"/><line x1="-19" y1="11" x2="19" y2="-11"/></g>
+<rect x="150" y="300" width="60" height="22" rx="5" fill="#4ade80" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180" y="317" font-family="Arial Black, Arial" font-size="16" text-anchor="middle" fill="#1e293b">A+</text>
+<rect x="135" y="346" width="24" height="12" rx="3" fill="#1e293b"/><rect x="241" y="346" width="24" height="12" rx="3" fill="#1e293b"/>
+</svg>

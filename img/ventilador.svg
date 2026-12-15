@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#0284c7"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<line x1="200" y1="260" x2="200" y2="335" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+<ellipse cx="200" cy="340" rx="70" ry="16" fill="#94a3b8" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="200" cy="165" r="112" fill="#f8fafc" opacity=".6" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="200" cy="118" rx="26" ry="48" fill="#38bdf8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(0 200 165)"/><ellipse cx="200" cy="118" rx="26" ry="48" fill="#38bdf8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(120 200 165)"/><ellipse cx="200" cy="118" rx="26" ry="48" fill="#38bdf8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" transform="rotate(240 200 165)"/>
+<circle cx="200" cy="165" r="20" fill="#facc15" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="none" stroke="#1e293b" stroke-width="3" opacity=".4"><circle cx="200" cy="165" r="80"/><circle cx="200" cy="165" r="50"/></g>
+</svg>

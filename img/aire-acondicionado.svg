@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#1e40af"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<path d="M130 245 q-15 20 0 40 q15 20 0 40" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round"/><path d="M200 245 q-15 20 0 40 q15 20 0 40" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round"/><path d="M270 245 q-15 20 0 40 q15 20 0 40" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round"/>
+<rect x="48" y="110" width="304" height="118" rx="24" fill="#f8fafc" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="78" y1="200" x2="322" y2="200" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="250" y="135" width="70" height="30" rx="6" fill="#1e293b"/>
+<text x="285" y="157" font-family="Consolas, monospace" font-size="20" font-weight="700" text-anchor="middle" fill="#38bdf8">24°</text>
+<g stroke="#38bdf8" stroke-width="6" stroke-linecap="round" transform="translate(110 152)"><line x1="0" y1="-20" x2="0" y2="20"/><line x1="-17" y1="-10" x2="17" y2="10"/><line x1="-17" y1="10" x2="17" y2="-10"/></g>
+</svg>
