@@ -1,0 +1,167 @@
+# ============================================================
+#  ROSCO DEL ABECEDARIO  (tipo = "rosco")
+#  Cada [[preguntas]] es una letra de la rueda.
+# ============================================================
+tipo = "rosco"
+titulo = "Pasa Palabra"
+subtitulo = "Tecnologías de Energía"
+descripcion = "Recorre el abecedario respondiendo preguntas sobre energía. ¡Las letras con estrella valen doble o triple!"
+logos = ["/img/logo-demo.svg", "/img/logo-demo-2.svg"]
+orden = 1
+instrucciones = [
+  "Leemos la definición y el grupo dice la palabra.",
+  "Si no la saben, digan ¡PASA! y volveremos a esa letra.",
+  "Las letras con ★ x2 o ★ x3 multiplican los puntos.",
+]
+
+[tema]
+primario = "#1d4ed8"
+secundario = "#7c3aed"
+acento = "#facc15"
+
+[juego]
+tiempo_total = 300        # segundos (0 = sin límite)
+puntos_por_acierto = 10
+penalizacion = 0          # puntos que resta un error
+
+[[preguntas]]
+letra = "A"
+pregunta = "Máquina con grandes aspas que transforma la energía del viento en electricidad."
+respuesta = "Aerogenerador"
+imagen = "/img/turbina.svg"
+bonus = 2
+
+[[preguntas]]
+letra = "B"
+pregunta = "Dispositivo que almacena energía eléctrica para usarla después, como la de tu celular."
+respuesta = "Batería"
+imagen = "/img/bateria.svg"
+
+[[preguntas]]
+letra = "C"
+pregunta = "Combustible fósil sólido y de color negro que se extrae de las minas."
+respuesta = "Carbón"
+imagen = "/img/fabrica.svg"
+
+[[preguntas]]
+letra = "D"
+pregunta = "Pequeño generador que algunas bicicletas usan para encender su luz al pedalear."
+respuesta = "Dínamo"
+imagen = "/img/bici.svg"
+
+[[preguntas]]
+letra = "E"
+pregunta = "Energía que se obtiene a partir de la fuerza del viento."
+respuesta = "Eólica"
+imagen = "/img/viento.svg"
+
+[[preguntas]]
+letra = "F"
+pregunta = "Tipo de panel solar que convierte directamente la luz del sol en electricidad."
+respuesta = "Fotovoltaico"
+imagen = "/img/panel.svg"
+
+[[preguntas]]
+letra = "G"
+pregunta = "Energía que aprovecha el calor del interior de la Tierra."
+respuesta = "Geotermia"
+imagen = "/img/volcan.svg"
+bonus = 3
+
+[[preguntas]]
+letra = "H"
+pregunta = "Central que genera electricidad gracias a la fuerza del agua de ríos y embalses."
+respuesta = "Hidroeléctrica"
+imagen = "/img/agua.svg"
+
+[[preguntas]]
+letra = "I"
+pregunta = "Aparato que usamos en la pared para encender o apagar la luz."
+respuesta = "Interruptor"
+imagen = "/img/ampolleta.svg"
+
+[[preguntas]]
+letra = "J"
+pregunta = "Unidad de medida de la energía en el Sistema Internacional (también llamada joule)."
+respuesta = "Julio"
+imagen = "/img/rayo.svg"
+
+[[preguntas]]
+letra = "K"
+pregunta = "Mil vatios. Aparece en la boleta de la luz acompañado de la palabra «hora»."
+respuesta = "Kilowatt"
+imagen = "/img/enchufe.svg"
+
+[[preguntas]]
+letra = "L"
+pregunta = "Tipo de ampolleta muy eficiente que consume mucho menos energía que una tradicional."
+respuesta = "LED"
+imagen = "/img/ampolleta.svg"
+
+[[preguntas]]
+letra = "M"
+pregunta = "Energía que aprovecha la subida y bajada de las mareas."
+respuesta = "Mareomotriz"
+imagen = "/img/ola.svg"
+
+[[preguntas]]
+letra = "N"
+pregunta = "Energía que se libera al dividir el núcleo de los átomos."
+respuesta = "Nuclear"
+imagen = "/img/atomo.svg"
+
+[[preguntas]]
+letra = "O"
+pregunta = "Capa de gas de la atmósfera que nos protege de los rayos ultravioleta del sol."
+respuesta = "Ozono"
+imagen = "/img/planeta.svg"
+
+[[preguntas]]
+letra = "P"
+pregunta = "Líquido negro y espeso del que se obtienen la bencina y el diésel."
+respuesta = "Petróleo"
+imagen = "/img/petroleo.svg"
+
+[[preguntas]]
+letra = "Q"
+pregunta = "Acción de prender fuego a leña o carbón para obtener calor."
+respuesta = "Quemar"
+imagen = "/img/fuego.svg"
+
+[[preguntas]]
+letra = "R"
+pregunta = "Tipo de energía que proviene de fuentes que no se agotan, como el sol o el viento."
+respuesta = "Renovable"
+imagen = "/img/hoja.svg"
+bonus = 2
+
+[[preguntas]]
+letra = "S"
+pregunta = "Estrella que es la mayor fuente de energía de nuestro planeta."
+respuesta = "Sol"
+imagen = "/img/sol.svg"
+
+[[preguntas]]
+letra = "T"
+pregunta = "Máquina con aspas que gira con agua, vapor o viento y mueve un generador."
+respuesta = "Turbina"
+imagen = "/img/turbina.svg"
+
+[[preguntas]]
+letra = "U"
+pregunta = "Energía que se obtiene del movimiento de las olas del mar."
+respuesta = "Undimotriz"
+imagen = "/img/ola.svg"
+
+[[preguntas]]
+letra = "V"
+pregunta = "Unidad de potencia eléctrica cuyo símbolo es W (también llamada watt)."
+respuesta = "Vatio"
+imagen = "/img/rayo.svg"
+
+[[preguntas]]
+letra = "Z"
+modo = "contiene"   # "empieza" (por defecto) o "contiene"
+pregunta = "Forma de energía que nos permite ver y que viaja a 300.000 km por segundo."
+respuesta = "Luz"
+imagen = "/img/ampolleta.svg"

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d9f99d"/><stop offset="1" stop-color="#15803d"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<line x1="140" y1="200" x2="260" y2="200" stroke="#1e293b" stroke-width="22" stroke-linecap="round"/>
+<line x1="140" y1="200" x2="260" y2="200" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<circle cx="135" cy="200" r="72" fill="#22c55e" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="265" cy="200" r="72" fill="#22c55e" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="112" cy="175" r="16" fill="#fff" opacity=".45"/><circle cx="242" cy="175" r="16" fill="#fff" opacity=".45"/>
+<g font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="64" text-anchor="middle" fill="#fff" stroke="#1e293b" stroke-width="3"><text x="135" y="222">H</text><text x="265" y="222">H</text></g>
+<path d="M200 330 C200 290 230 270 270 270 C270 310 240 330 200 330Z" fill="#4ade80" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M205 325 L255 280" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+</svg>

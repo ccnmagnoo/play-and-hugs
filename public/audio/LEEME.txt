@@ -1,0 +1,7 @@
+Coloca aquí tus canciones (mp3, ogg, wav, m4a...) para "Pasa la bola".
+
+- Por defecto el juego usa TODOS los audios de esta carpeta y cambia de canción en cada ronda
+  (en orden alfabético; nómbralos 01-..., 02-... para controlar el orden).
+- Puedes crear subcarpetas (ej. audio/ninos/) y elegirlas en el TOML con:  musica = "ninos/"
+- O elegir archivos concretos:  musica = ["cancion-1.mp3", "cancion-2.mp3"]
+- Si la carpeta está vacía se usa una melodía sintetizada.

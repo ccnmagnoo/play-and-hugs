@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fef9c3"/><stop offset="1" stop-color="#ca8a04"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<g stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"><line x1="200" y1="20" x2="200" y2="45"/><line x1="90" y1="70" x2="108" y2="88"/><line x1="310" y1="70" x2="292" y2="88"/><line x1="55" y1="175" x2="80" y2="175"/><line x1="345" y1="175" x2="320" y2="175"/></g>
+<path d="M200 60 C130 60 95 120 115 175 C128 210 160 225 160 262 H240 C240 225 272 210 285 175 C305 120 270 60 200 60Z" fill="#fde047" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M175 262 V215 L190 200 L200 215 L210 200 L225 215 V262" fill="none" stroke="#ca8a04" stroke-width="6" stroke-linejoin="round"/>
+<g fill="#94a3b8" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="158" y="262" width="84" height="22" rx="6"/><rect x="163" y="284" width="74" height="22" rx="6"/><rect x="170" y="306" width="60" height="20" rx="6"/></g>
+<path d="M185 326 h30 l-8 16 h-14Z" fill="#1e293b"/>
+<text x="200" y="160" font-family="Arial Black, Arial" font-size="36" text-anchor="middle" fill="#ca8a04">LED</text>
+</svg>

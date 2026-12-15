@@ -1,0 +1,158 @@
+# Play & Hugs · Juegos para iniciar charlas
+
+Plataforma web (Astro + React + TypeScript) con tres dinámicas grupales para proyectar en pantalla:
+
+| Tipo (`tipo`)    | Juego                                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| `rosco`          | Rueda del abecedario: una definición por letra, con letras bonus x2/x3 |
+| `alternativas`   | 10–15 preguntas con 4 alternativas, escalera de puntos y comodín 50:50 |
+| `pasa-la-bola`   | Suena la música, se detiene al azar (15–35 s) y quien tiene la bola responde |
+
+> También se aceptan los alias `pasapalabra`, `millonario` y `pasa-pelota` en `tipo`.
+
+## Uso
+
+```powershell
+npm install
+npm run dev      # http://localhost:4321  (recarga al editar los TOML)
+npm run build    # genera el sitio estático en dist/
+npm run preview  # sirve dist/
+```
+
+**Cada archivo `.toml` dentro de `config/` genera un juego** en `/juego/<nombre-del-archivo>/` y una tarjeta en el menú.
+Dos TOML del mismo tipo = dos juegos; usa `subtitulo` para diferenciarlos.
+Si un TOML tiene un error, la compilación se detiene con un mensaje que indica el archivo y la pregunta.
+
+## Atajos del presentador
+
+| Tecla | Acción |
+| ----- | ------ |
+| `F` / `M` | Pantalla completa / silenciar |
+| `Enter` | Comenzar · Acierto · Siguiente |
+| **Rosco:** `Espacio`/`P` pasa · `X` error · `R` ver respuesta · `Esc` pausa |
+| **Alternativas:** `1-4` o `A-D` responder · `H` comodín 50:50 |
+| **Pasa la bola:** `S` detener música ya · `R` ver respuesta · `X` error |
+
+Con `equipos`, haz clic en el marcador de un equipo (barra superior) para elegir quién responde.
+
+## Referencia del TOML
+
+Campos comunes:
+
+```toml
+tipo = "rosco"                 # rosco | alternativas | pasa-la-bola
+titulo = "Rosco de la Energía"
+subtitulo = "Versión niños"    # opcional: diferencia versiones del mismo juego
+descripcion = "Texto de la pantalla inicial"   # opcional
+logos = ["/img/mi-logo.png", "https://ejemplo.cl/logo.svg"]  # opcional, en la pantalla inicial
+instrucciones = ["Regla 1", "Regla 2"]         # opcional
+equipos = ["Equipo Sol", "Equipo Viento"]      # opcional: marcador por equipo
+orden = 1                                      # opcional: orden en el menú
+
+[tema]                         # opcional
+primario = "#1d4ed8"
+secundario = "#7c3aed"
+acento = "#facc15"
+fondo = "https://.../imagen.jpg"   # opcional, se mezcla con el degradado
+iconos = true                       # íconos flotantes de energía
+```
+
+Todas las preguntas aceptan `imagen = "URL"` (se muestra circular, `object-fit: cover`, `border-radius: 1000px`)
+y `bonus = 2` o `3` para multiplicar los puntos. Las imágenes locales van en `public/` (ej. `public/img/x.png` → `"/img/x.png"`).
+
+### `rosco`
+
+```toml
+[juego]
+tiempo_total = 300         # segundos, 0 = sin límite
+puntos_por_acierto = 10
+penalizacion = 0
+
+[[preguntas]]
+letra = "A"
+modo = "empieza"           # o "contiene"
+pregunta = "Máquina que transforma el viento en electricidad."
+respuesta = "Aerogenerador"
+imagen = "/img/turbina.svg"
+bonus = 2
+```
+
+### `alternativas`
+
+```toml
+[juego]
+tiempo_por_pregunta = 30   # 0 = sin límite
+comodin_5050 = true
+puntos_base = 100          # puntos = base × nº de pregunta (si no se indica "puntos")
+termina_al_fallar = false
+rotar_equipos = true
+
+[[preguntas]]
+pregunta = "¿Cuál es renovable?"
+alternativas = ["Petróleo", "Carbón", "Energía solar", "Gas natural"]
+correcta = "C"             # letra A-D, número 1-4 o el texto exacto
+explicacion = "Se muestra tras responder"   # opcional
+puntos = 500               # opcional
+```
+
+### `pasa-la-bola`
+
+```toml
+[juego]
+# musica: opcional (ver "Música de Pasa la bola")
+orden_musica = "rotar"          # "rotar" o "aleatorio"
+volumen_musica = 0.7
+min_segundos = 15
+max_segundos = 35
+puntos_por_acierto = 10
+aleatorio = true
+tiempo_respuesta = 20           # 0 = sin límite
+
+[[preguntas]]
+pregunta = "Di una forma de ahorrar energía."
+respuesta = "Apagar luces..."   # opcional
+# o con alternativas (se corrige solo si defines "correcta"):
+# alternativas = ["Solar", "Eólica", "Nuclear"]
+# correcta = 2
+```
+
+## Imágenes incluidas
+
+`public/img/` trae ilustraciones del área energética listas para usar: gas licuado, reloj, reloj de arena, clima,
+celular, televisión, refrigerador, lavadora, microondas, computador, hervidor, ventilador, aire acondicionado,
+estufa, calefont, cargador, zapatilla, transformador, torre eléctrica, medidor, boleta de la luz, vampiro (consumo
+en espera), electrolinera, hidrógeno verde, casa solar, paneles solares, ampolleta LED, leña, y más.
+
+Abre **`/imagenes/`** (enlace al pie del menú) para verlas todas: un clic copia la línea `imagen = "..."` para tu TOML.
+Las ilustraciones vectoriales se generan con `python scripts/generar-imagenes.py` (edítalo para cambiar colores o agregar otras).
+
+## Música de Pasa la bola
+
+Copia tus canciones (mp3, ogg, wav, m4a…) en **`public/audio/`**. En cada ronda suena una canción distinta:
+
+| En `[juego]` | Qué canciones usa |
+| ------------ | ----------------- |
+| *(sin `musica`)* | Todas las de `public/audio/`, en orden alfabético (nómbralas `01-…`, `02-…`) |
+| `musica = "ninos/"` | Todas las de `public/audio/ninos/` (útil para separar versiones) |
+| `musica = ["a.mp3", "b.mp3"]` | Solo esas (nombres dentro de `public/audio/` o URLs `https://…`) |
+| `musica = "sintetizada"` | Melodía generada, sin archivos |
+
+`orden_musica = "rotar"` las recorre en orden y vuelve a empezar; `"aleatorio"` elige al azar sin repetir la anterior.
+Si nombras un archivo que no existe, la compilación avisa con el nombre exacto. Si no hay audios, se usa la melodía sintetizada.
+Tras agregar canciones, recarga la página en `npm run dev` o vuelve a ejecutar `npm run build`.
+
+## Sonido
+
+Todos los efectos (acierto, error, pasa, bonus, suspenso, silbato, fanfarria…) y la música por defecto se
+sintetizan con Web Audio: no se necesitan archivos. El navegador activa el audio tras el primer clic o tecla.
+
+## Estructura
+
+```
+config/                 ← un .toml por juego
+public/img/             ← imágenes de ejemplo y logos
+src/lib/config.ts       ← lectura y validación de los TOML
+src/lib/sound.ts        ← efectos y música
+src/components/games/   ← Rosco, Alternativas, PasaLaBola (+ games.css)
+src/components/common/  ← fondo, transiciones, marcador, pantallas inicio/final
+```

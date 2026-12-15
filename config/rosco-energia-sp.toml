@@ -1,0 +1,168 @@
+# ============================================================
+#  ROSCO DEL ABECEDARIO  (tipo = "rosco")
+#  Cada [[preguntas]] es una letra de la rueda.
+# ============================================================
+tipo = "rosco"
+titulo = "Pasa Palabra"
+subtitulo = "Para Servicios Públicos"
+descripcion = "Recorre el abecedario respondiendo preguntas sobre energía. ¡Las letras con estrella valen doble o triple!"
+logos = ["/img/logo-demo.svg", "/img/logo-demo-2.svg"]
+orden = 1
+instrucciones = [
+  "Leemos la definición y el grupo dice la palabra.",
+  "Si no la saben, digan ¡PASA! y volveremos a esa letra.",
+  "Las letras con ★ x2 o ★ x3 multiplican los puntos.",
+]
+
+[tema]
+primario = "#1da6d8"
+secundario = "#db3aed"
+acento = "#fa9315"
+
+[juego]
+tiempo_total = 300        # segundos (0 = sin límite)
+puntos_por_acierto = 10
+penalizacion = 0          # puntos que resta un error
+
+[[preguntas]]
+letra = "A"
+pregunta = "Reduce pérdidas de calor en puertas y ventanas."
+respuesta = "Aislante térmico"
+imagen = "/img/turbina.svg"
+bonus = 2
+
+[[preguntas]]
+letra = "B"
+pregunta = "Dispositivo que al final de su vida es un residuo peligroso."
+respuesta = "Batería"
+imagen = "/img/bateria.svg"
+
+[[preguntas]]
+letra = "C"
+pregunta = "Accesorio que tiene consumos fantasma o vampiros."
+respuesta = "Cargador"
+imagen = ""
+
+[[preguntas]]
+letra = "D"
+pregunta = "Nombre con el cuál se identifica la potencia utilizada en una boleta eléctrica."
+respuesta = "Demanda leída"
+imagen = "/img/rayo.svg"
+
+[[preguntas]]
+letra = "E"
+pregunta = "Capacidad de generar el mismo trabajo pero utilizando menos energía."
+respuesta = "Eficiencia energética"
+imagen = "/img/enchufe.svg"
+
+[[preguntas]]
+letra = "F"
+pregunta = "Efecto que convierte directamente la luz del sol en electricidad."
+respuesta = "Fotovoltaico"
+imagen = "/img/panel.svg"
+
+[[preguntas]]
+letra = "G"
+pregunta = "Combustible fósil que aún es utilizado en hogares para calefacción."
+respuesta = "Gas licuado de petróleo"
+imagen = "/img/gas-licuado.svg"
+
+[[preguntas]]
+letra = "H"
+pregunta = "Con su mal uso genera cortes en el trabajo."
+respuesta = "Hervidor eléctrico"
+imagen = "/img/hervidor.svg"
+bonus = 2
+
+[[preguntas]]
+letra = "I"
+pregunta = "Corresponde al segundo o tercer lugar en el consumo de energía de un hogar."
+respuesta = "Iluminación"
+imagen = "/img/ampolleta.svg"
+
+[[preguntas]]
+letra = "J"
+pregunta = "Efecto de resistencia eléctrica que convierte corriente en calor."
+respuesta = "Joule"
+imagen = "/img/rayo.svg"
+bonus = 2
+
+[[preguntas]]
+letra = "K"
+pregunta = "Aparece en la boleta de la luz acompañado de la palabra «hora»."
+respuesta = "Kilowatt"
+imagen = "/img/enchufe.svg"
+
+[[preguntas]]
+letra = "L"
+pregunta = "Tipo de ampolleta muy eficiente que consume mucho menos energía que una tradicional."
+respuesta = "LED"
+imagen = "/img/ampolleta.svg"
+
+[[preguntas]]
+letra = "M"
+pregunta = "Energía que aprovecha la subida y bajada de las mareas."
+respuesta = "Mareomotriz"
+imagen = "/img/ola.svg"
+
+[[preguntas]]
+letra = "N"
+pregunta = "Meta de las naciones con respecto a las emisiones de carbono."
+respuesta = "Neutralidad"
+imagen = "/img/hoja.svg"
+bonus = 3
+
+[[preguntas]]
+letra = "O"
+pregunta = "Capa de gas de la atmósfera que nos protege de los rayos ultravioleta del sol."
+respuesta = "Ozono"
+imagen = "/img/planeta.svg"
+
+[[preguntas]]
+letra = "P"
+pregunta = "Líquido negro y espeso del que se obtienen la bencina y el diésel."
+respuesta = "Petróleo"
+imagen = "/img/petroleo.svg"
+
+[[preguntas]]
+letra = "Q"
+pregunta = "Elemento en la cocina que requiere limpieza periódica."
+respuesta = "Quemadores"
+imagen = "/img/fuego.svg"
+
+[[preguntas]]
+letra = "R"
+pregunta = "Tipo de energía que proviene de fuentes que no se agotan, como el sol o el viento."
+respuesta = "Renovable"
+imagen = "/img/hoja.svg"
+
+[[preguntas]]
+letra = "S"
+pregunta = "Prmite ahorrar energía en computadoras sin utilizar."
+respuesta = "Stand-by"
+imagen = "/img/computador.svg"
+
+[[preguntas]]
+letra = "T"
+pregunta = "Se instala en una vivienda para reducir pérdidas de calor en sus vanos."
+respuesta = "Termopanel"
+imagen = "/img/casa.svg"
+
+[[preguntas]]
+letra = "U"
+pregunta = "Energía que se obtiene del movimiento de las olas del mar."
+respuesta = "Undimotriz"
+imagen = "/img/ola.svg"
+
+[[preguntas]]
+letra = "V"
+pregunta = "Denominación al consumo no deseado en cargadores y electrodomésticos."
+respuesta = "Vampiro"
+imagen = "/img/vampiro.svg"
+
+[[preguntas]]
+letra = "Z"
+modo = "contiene"   # "empieza" (por defecto) o "contiene"
+pregunta = "Denominación informal a artefacto que puede eliminar el consumo vampiro."
+respuesta = "Zapatilla eléctrica"
+imagen = "/img/zapatilla.svg"

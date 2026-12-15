@@ -1,0 +1,90 @@
+# ============================================================
+#  PASA LA BOLA  (tipo = "pasa-la-bola")
+#  Suena la música, la bola pasa de mano en mano y la música se
+#  detiene al azar entre min_segundos y max_segundos.
+# ============================================================
+tipo = "pasa-la-bola"
+titulo = "Pasa la Bola Energética"
+subtitulo = "Para todas las edades"
+descripcion = "Pasen la bola mientras suena la música. Cuando se detenga, ¡quien la tenga responde!"
+logos = ["/img/logo-demo.svg"]
+orden = 4
+instrucciones = [
+  "Formen un círculo y pasen la bola mientras suena la música.",
+  "Cuando la música se detenga, quien tenga la bola responde la pregunta.",
+  "¡Si no sabe, el grupo puede ayudar!",
+]
+
+[tema]
+primario = "#db2777"
+secundario = "#f59e0b"
+acento = "#22d3ee"
+
+[juego]
+# Música (opcional). Si se omite, usa TODOS los audios de public/audio y cambia de canción cada ronda.
+#   musica = "ninos/"                              # todos los audios de public/audio/ninos/
+#   musica = ["cancion-1.mp3", "cancion-2.mp3"]    # solo estos (de public/audio) o URLs https://...
+#   musica = "sintetizada"                         # melodía generada, sin archivos
+# Si la carpeta está vacía, se genera una melodía alegre.
+orden_musica = "rotar"    # "rotar" (en orden) o "aleatorio" (al azar, sin repetir la anterior)
+volumen_musica = 0.7
+min_segundos = 15
+max_segundos = 35
+puntos_por_acierto = 10
+aleatorio = true          # mezcla el orden de las preguntas
+tiempo_respuesta = 20     # segundos para responder (0 = sin límite)
+
+[[preguntas]]
+pregunta = "Nombra un aparato de tu casa que funcione con electricidad."
+respuesta = "Refrigerador, lavadora, televisor, ampolleta..."
+imagen = "/img/casa.svg"
+
+[[preguntas]]
+pregunta = "¿Qué energía renovable usa el viento?"
+alternativas = ["Solar", "Eólica", "Nuclear"]
+correcta = 2
+imagen = "/img/viento.svg"
+
+[[preguntas]]
+pregunta = "Di una forma de ahorrar energía en casa."
+respuesta = "Apagar luces, desenchufar cargadores, usar LED..."
+imagen = "/img/ampolleta.svg"
+bonus = 2
+
+[[preguntas]]
+pregunta = "¿Qué astro nos regala energía todos los días?"
+respuesta = "El Sol"
+imagen = "/img/sol.svg"
+
+[[preguntas]]
+pregunta = "¿Qué se puede usar para moverse sin contaminar?"
+alternativas = ["Bicicleta", "Auto a bencina", "Moto a diésel", "Avión"]
+correcta = "A"
+imagen = "/img/bici.svg"
+
+[[preguntas]]
+pregunta = "¿Por qué es importante reciclar?"
+respuesta = "Ahorra energía y materias primas, y reduce la basura."
+imagen = "/img/reciclaje.svg"
+
+[[preguntas]]
+pregunta = "¿Qué guarda la energía en un control remoto?"
+respuesta = "Las pilas"
+imagen = "/img/bateria.svg"
+
+[[preguntas]]
+pregunta = "Imita el sonido de una turbina de viento girando. ¡Todos a aplaudir!"
+respuesta = "¡Vale todo, lo importante es participar!"
+imagen = "/img/turbina.svg"
+bonus = 3
+
+[[preguntas]]
+pregunta = "¿De qué color es el contenedor para reciclar vidrio en Chile?"
+alternativas = ["Verde", "Azul", "Amarillo", "Rojo"]
+correcta = "A"
+imagen = "/img/reciclaje.svg"
+
+[[preguntas]]
+pregunta = "¿Qué combustible fósil es líquido y negro?"
+respuesta = "El petróleo"
+imagen = "/img/petroleo.svg"

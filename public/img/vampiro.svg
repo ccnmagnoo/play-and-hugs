@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e9d5ff"/><stop offset="1" stop-color="#581c87"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<path d="M55 360 L110 250 L200 300 L290 250 L345 360Z" fill="#b91c1c" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 300 L200 330 L250 300 L200 285Z" fill="#1e293b"/>
+<circle cx="200" cy="185" r="100" fill="#d8b4fe" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M98 175 Q100 88 200 82 Q300 88 302 175 L258 140 L200 188 L142 140Z" fill="#1e1b4b" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="160" cy="195" rx="20" ry="16" fill="#fff" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="240" cy="195" rx="20" ry="16" fill="#fff" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="163" cy="197" r="7" fill="#dc2626"/><circle cx="237" cy="197" r="7" fill="#dc2626"/>
+<path d="M150 238 Q200 272 250 238" fill="none" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M168 247 L176 270 L184 254Z M216 254 L224 270 L232 247Z" fill="#fff" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+<path d="M250 285 Q300 300 300 330" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+<rect x="282" y="322" width="40" height="34" rx="8" fill="#facc15" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#1e293b" stroke-width="7" stroke-linecap="round"><line x1="292" y1="356" x2="292" y2="372"/><line x1="312" y1="356" x2="312" y2="372"/></g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><radialGradient id="bg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#0284c7"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g fill="#fff" opacity=".16"><circle cx="60" cy="70" r="38"/><circle cx="350" cy="330" r="58"/><circle cx="340" cy="60" r="16"/></g>
+<ellipse cx="200" cy="362" rx="130" ry="14" fill="#000" opacity=".15"/>
+
+<circle cx="320" cy="80" r="36" fill="#facc15" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="95" y="190" width="210" height="160" fill="#fef3c7" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 200 L200 95 L330 200Z" fill="#dc2626" stroke="#1e293b" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M150 170 l42 -24 l18 22 l-42 24Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/><path d="M192 146 l42 -24 l18 22 l-42 24Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/><path d="M234 122 l42 -24 l18 22 l-42 24Z" fill="#1d4ed8" stroke="#bfdbfe" stroke-width="3"/>
+<rect x="175" y="270" width="50" height="80" rx="6" fill="#92400e" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="115" y="220" width="45" height="45" rx="5" fill="#7dd3fc" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="240" y="220" width="45" height="45" rx="5" fill="#fde047" stroke="#1e293b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
