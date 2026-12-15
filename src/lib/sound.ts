@@ -114,6 +114,37 @@ function noise(start: number, dur: number, opts: { gain?: number; freq?: number;
   src.stop(t + dur + 0.05);
 }
 
+/** Acorde sostenido suave con trémolo (volumen que ondula a `tremHz`). */
+function pad(freqs: number[], start: number, dur: number, tremHz: number) {
+  const a = audio();
+  if (!a) return;
+  const t = a.ctx.currentTime + start;
+  const g = a.ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.09, t + 0.15);
+  g.gain.setValueAtTime(0.09, t + dur * 0.6);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  const trem = a.ctx.createGain();
+  trem.gain.value = 0.75;
+  const lfo = a.ctx.createOscillator();
+  const lfoG = a.ctx.createGain();
+  lfo.frequency.value = tremHz;
+  lfoG.gain.value = 0.25;
+  lfo.connect(lfoG).connect(trem.gain);
+  trem.connect(g).connect(a.out);
+  lfo.start(t);
+  lfo.stop(t + dur + 0.05);
+  freqs.forEach((f, i) => {
+    const o = a.ctx.createOscillator();
+    o.type = i % 2 ? 'sine' : 'triangle';
+    o.frequency.value = f;
+    o.detune.value = (i - 1.5) * 4; // leve desafinación = brillo
+    o.connect(trem);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  });
+}
+
 const N = (semi: number) => 440 * Math.pow(2, (semi - 9) / 12); // semi 0 = C4
 
 export function play(s: Sfx) {
@@ -123,8 +154,10 @@ export function play(s: Sfx) {
       tone(880, 0, 0.06, { type: 'triangle', gain: 0.15 });
       break;
     case 'select':
-      tone(660, 0, 0.08, { type: 'square', gain: 0.08 });
-      tone(990, 0.06, 0.1, { type: 'square', gain: 0.08 });
+      // "Bloop" amable de dos notas ascendentes (tercera mayor)
+      tone(N(16), 0, 0.12, { type: 'triangle', gain: 0.16 });
+      tone(N(20), 0.07, 0.2, { type: 'triangle', gain: 0.16 });
+      tone(N(28), 0.07, 0.25, { type: 'sine', gain: 0.05 });
       break;
     case 'correct':
       [0, 4, 7, 12].forEach((n, i) => tone(N(n + 12), i * 0.08, 0.25, { type: 'triangle', gain: 0.22 }));
@@ -146,11 +179,20 @@ export function play(s: Sfx) {
     case 'tick':
       tone(1500, 0, 0.03, { type: 'square', gain: 0.06 });
       break;
-    case 'lock':
-      tone(N(-5), 0, 0.9, { type: 'sawtooth', gain: 0.07 });
-      tone(N(-4), 0, 0.9, { type: 'sawtooth', gain: 0.05 });
-      noise(0, 0.9, { gain: 0.06, freq: 300, sweepTo: 1200 });
+    case 'lock': {
+      // Selección de respuesta: alegre pero en suspenso (aún no se sabe si es correcta).
+      // 1) Destello ascendente en escala pentatónica (suena feliz, nunca "equivocado").
+      [0, 2, 4, 7, 9, 12, 14].forEach((n, i) =>
+        tone(N(n + 12), i * 0.05, 0.3, { type: 'triangle', gain: 0.1 }),
+      );
+      // 2) Acorde suspendido (Do-Fa-Sol) que queda flotando sin resolver, con trémolo suave = misterio.
+      pad([N(12), N(17), N(19), N(24)], 0.3, 1.2, 7);
+      // 3) Brillo de "magia" que sube.
+      noise(0.3, 1.0, { gain: 0.05, freq: 3000, sweepTo: 9000, q: 2 });
+      tone(N(31), 0.55, 0.5, { type: 'sine', gain: 0.05 });
+      tone(N(36), 0.8, 0.5, { type: 'sine', gain: 0.04 });
       break;
+    }
     case 'reveal':
       noise(0, 0.25, { gain: 0.15, freq: 4000, q: 0.7 });
       tone(N(19), 0.02, 0.4, { type: 'sine', gain: 0.15 });
