@@ -1,0 +1,77 @@
+# ============================================================
+#  ME PONGO DE PIE SI…  (tipo = "me-pongo-de-pie")
+#  Aparece una frase; quien se identifica se pone de pie.
+#  Antes, cada equipo predice qué parte del grupo se parará.
+#  El presentador cuenta (↑/↓) y un termómetro revela el %.
+#  No hay respuestas buenas ni malas: ¡es un rompehielo!
+# ============================================================
+tipo = "me-pongo-de-pie"
+titulo = "Me pongo de pie si…"
+subtitulo = "¿Cómo usamos la energía?"
+descripcion = "Descubramos qué tenemos en común. ¡Nadie se equivoca!"
+logos = ["/img/logo-demo.svg"]
+orden = 6
+equipos = ["Equipo Sol", "Equipo Viento"]   # opcional: compiten prediciendo
+instrucciones = [
+  "Leemos la frase: quien se identifica, se pone de pie.",
+  "Antes de pararse, cada equipo predice qué parte del grupo lo hará.",
+  "El termómetro revela el porcentaje real. ¡Suma quien acertó el rango!",
+]
+
+[juego]
+accion = "pararse"       # pararse | levantar-mano | moverse
+participantes = 0        # 0 = se pregunta al comenzar
+prediccion = true
+cortes = [25, 50, 75]    # rangos de la predicción en %: Pocos · Algunos · Muchos · Casi todos
+puntos_por_acierto = 10
+resumen_final = true     # al final muestra el perfil del grupo ordenado por %
+aleatorio = false
+
+# "dato" conecta cada frase con tu charla. Completa con cifras verificadas.
+
+[[afirmaciones]]
+texto = "Ahora mismo tienes un cargador enchufado sin nada conectado."
+imagen = "/img/vampiro.svg"
+categoria = "hogar"
+dato = "Aunque no cargue nada, algunos cargadores siguen consumiendo un poco."
+
+[[afirmaciones]]
+texto = "En tu casa la tele queda en espera (con la luz roja) toda la noche."
+imagen = "/img/television.svg"
+categoria = "hogar"
+
+[[afirmaciones]]
+texto = "Hoy llegaste caminando, en bicicleta o en transporte público."
+imagen = "/img/bici.svg"
+categoria = "transporte"
+
+[[afirmaciones]]
+texto = "En tu casa se cocina o se calienta el agua con gas licuado."
+imagen = "/img/gas-licuado.svg"
+categoria = "hogar"
+
+[[afirmaciones]]
+texto = "Alguna vez revisaste cuántos kWh dice tu boleta de la luz."
+imagen = "/img/boleta-luz.svg"
+categoria = "consumo"
+bonus = 2
+
+[[afirmaciones]]
+texto = "Todas las ampolletas de tu casa son LED."
+imagen = "/img/ampolleta-led.svg"
+categoria = "consumo"
+
+[[afirmaciones]]
+texto = "Te has duchado más de 10 minutos esta semana."
+imagen = "/img/calefont.svg"
+categoria = "hogar"
+
+[[afirmaciones]]
+texto = "Has visto de cerca un aerogenerador o un panel solar."
+imagen = "/img/turbina.svg"
+categoria = "energías limpias"
+
+[[afirmaciones]]
+texto = "Te gustaría tener paneles solares en tu casa."
+imagen = "/img/casa-solar.svg"
+categoria = "energías limpias"

@@ -7,6 +7,7 @@ import Rosco from './games/Rosco';
 import Alternativas from './games/Alternativas';
 import PasaLaBola from './games/PasaLaBola';
 import DeEspaldas from './games/DeEspaldas';
+import MePongoDePie from './games/MePongoDePie';
 import './games/games.css';
 
 export default function GameApp({ config, homeHref }: { config: GameConfig; homeHref: string }) {
@@ -46,6 +47,7 @@ export default function GameApp({ config, homeHref }: { config: GameConfig; home
       {config.tipo === 'alternativas' && <Alternativas config={config} homeHref={homeHref} />}
       {config.tipo === 'pasa-la-bola' && <PasaLaBola config={config} homeHref={homeHref} />}
       {config.tipo === 'de-espaldas' && <DeEspaldas config={config} homeHref={homeHref} />}
+      {config.tipo === 'me-pongo-de-pie' && <MePongoDePie config={config} homeHref={homeHref} />}
     </div>
   );
 }

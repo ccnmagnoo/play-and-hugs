@@ -8,6 +8,7 @@ Plataforma web (Astro + React + TypeScript) con tres dinámicas grupales para pr
 | `alternativas`   | 10–15 preguntas con 4 alternativas, escalera de puntos y comodín 50:50 |
 | `pasa-la-bola`   | Suena la música, se detiene al azar (15–35 s) y quien tiene la bola responde |
 | `de-espaldas`    | Un voluntario de espaldas a la pantalla adivina la palabra con pistas de su equipo (60 s por ronda) |
+| `me-pongo-de-pie` | Rompehielo: quien se identifica con la frase se pone de pie; los equipos predicen el % y un termómetro lo revela |
 
 > También se aceptan los alias `pasapalabra`, `millonario` y `pasa-pelota` en `tipo`.
 
@@ -34,6 +35,7 @@ Si un TOML tiene un error, la compilación se detiene con un mensaje que indica 
 | **Alternativas:** `1-4` o `A-D` responder · `H` comodín 50:50 |
 | **Pasa la bola:** `S` detener música ya · `R` ver respuesta · `X` error |
 | **De espaldas:** `Enter` acierto · `Espacio` pasa · `X` dijeron una palabra prohibida (resta) · `Esc` pausa |
+| **Me pongo de pie:** `1-4` predicción del equipo activo · `↑/↓` contar (`Shift` = de 5 en 5) · `Enter` avanzar |
 
 Con `equipos`, haz clic en el marcador de un equipo (barra superior) para elegir quién responde.
 
@@ -149,6 +151,35 @@ bonus = 2
 
 Las tarjetas acertadas o con tabú salen del mazo; las pasadas vuelven al final. Si se acaban las tarjetas, el juego termina.
 
+### `me-pongo-de-pie`
+
+Aparece una frase ("Ahora mismo tienes un cargador enchufado sin nada conectado"). Antes de pararse, cada equipo
+predice qué parte del grupo lo hará (pocos, algunos, muchos, casi todos). Luego quien se identifica se pone de pie,
+el presentador cuenta con `↑/↓` y un termómetro revela el porcentaje real. Suma quien predijo el rango correcto.
+No hay respuestas buenas ni malas: nadie queda expuesto.
+
+```toml
+[juego]
+accion = "pararse"       # pararse | levantar-mano | moverse
+participantes = 0        # 0 = se pregunta al comenzar
+prediccion = true        # false = sin puntajes, solo descubrir al grupo
+cortes = [25, 50, 75]    # rangos en %: Pocos · Algunos · Muchos · Casi todos (1 a 5 cortes)
+puntos_por_acierto = 10
+resumen_final = true     # perfil del grupo: frases ordenadas por %, agrupadas por categoría
+aleatorio = false
+
+[[afirmaciones]]
+texto = "Ahora mismo tienes un cargador enchufado sin nada conectado."
+imagen = "/img/vampiro.svg"
+categoria = "hogar"      # opcional, agrupa el resumen final
+dato = "Aunque no cargue nada, algunos cargadores siguen consumiendo un poco."   # opcional, sale al revelar
+bonus = 2                # opcional
+```
+
+- `levantar-mano` sirve para niños, salas chicas o personas con movilidad reducida; `moverse` pide ir a un lado de la sala.
+- Un porcentaje justo en un corte (ej. 75 %) cuenta para el rango de arriba.
+- Durante el conteo, "+1 persona en la sala" ajusta el total si llega alguien.
+
 ## Imágenes incluidas
 
 `public/img/` trae ilustraciones del área energética listas para usar: gas licuado, reloj, reloj de arena, clima,
@@ -186,6 +217,6 @@ config/                 ← un .toml por juego
 public/img/             ← imágenes de ejemplo y logos
 src/lib/config.ts       ← lectura y validación de los TOML
 src/lib/sound.ts        ← efectos y música
-src/components/games/   ← Rosco, Alternativas, PasaLaBola, DeEspaldas (+ games.css)
+src/components/games/   ← Rosco, Alternativas, PasaLaBola, DeEspaldas, MePongoDePie (+ games.css)
 src/components/common/  ← fondo, transiciones, marcador, pantallas inicio/final
 ```

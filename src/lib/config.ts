@@ -7,6 +7,9 @@ import type {
   BaseConfig,
   Bonus,
   DeEspaldasConfig,
+  AccionPie,
+  Afirmacion,
+  MePongoDePieConfig,
   ModoEspaldas,
   Tarjeta,
   GameConfig,
@@ -50,6 +53,9 @@ const TYPE_ALIASES: Record<string, GameType> = {
   'de-espaldas': 'de-espaldas',
   espaldas: 'de-espaldas',
   tabu: 'de-espaldas',
+  'me-pongo-de-pie': 'me-pongo-de-pie',
+  'ponte-de-pie': 'me-pongo-de-pie',
+  'de-pie': 'me-pongo-de-pie',
 };
 
 const DEFAULT_THEMES: Record<GameType, Omit<Tema, 'fondo'>> = {
@@ -57,6 +63,7 @@ const DEFAULT_THEMES: Record<GameType, Omit<Tema, 'fondo'>> = {
   alternativas: { primario: '#0f766e', secundario: '#1e3a8a', acento: '#f97316', iconos: true },
   'pasa-la-bola': { primario: '#db2777', secundario: '#f59e0b', acento: '#22d3ee', iconos: true },
   'de-espaldas': { primario: '#ea580c', secundario: '#be123c', acento: '#a3e635', iconos: true },
+  'me-pongo-de-pie': { primario: '#0891b2', secundario: '#16a34a', acento: '#fde047', iconos: true },
 };
 
 const str = (v: unknown): string | undefined =>
@@ -73,10 +80,11 @@ function bonus(v: unknown): Bonus {
   return n === 2 || n === 3 ? n : 1;
 }
 
-function questions(file: string, raw: Raw): Raw[] {
-  const q = raw.preguntas;
+/** Lee una lista [[...]] del TOML (preguntas, tarjetas, afirmaciones). */
+function questions(file: string, raw: Raw, key = 'preguntas'): Raw[] {
+  const q = raw[key];
   if (!Array.isArray(q) || q.length === 0) {
-    throw new ConfigError(file, 'Debe definir al menos una pregunta con [[preguntas]].');
+    throw new ConfigError(file, `Debe definir al menos un elemento con [[${key}]].`);
   }
   return q.map(obj);
 }
@@ -111,7 +119,7 @@ function parseBase(file: string, raw: Raw): BaseConfig {
   if (!tipo) {
     throw new ConfigError(
       file,
-      `"tipo" debe ser "rosco", "alternativas", "pasa-la-bola" o "de-espaldas" (recibido: "${raw.tipo ?? ''}").`,
+      `"tipo" debe ser "rosco", "alternativas", "pasa-la-bola", "de-espaldas" o "me-pongo-de-pie" (recibido: "${raw.tipo ?? ''}").`,
     );
   }
   const titulo = str(raw.titulo);
@@ -292,8 +300,7 @@ function modoEspaldas(v: unknown, def: ModoEspaldas): ModoEspaldas {
 function parseDeEspaldas(file: string, base: BaseConfig, raw: Raw): DeEspaldasConfig {
   const j = obj(raw.juego);
   const modo = modoEspaldas(j.modo, 'describir');
-  const list = Array.isArray(raw.tarjetas) ? raw.tarjetas.map(obj) : [];
-  if (list.length === 0) throw new ConfigError(file, 'Debe definir al menos una tarjeta con [[tarjetas]].');
+  const list = questions(file, raw, 'tarjetas');
   const tarjetas: Tarjeta[] = list.map((t, i) => {
     const palabra = str(t.palabra);
     if (!palabra) throw new ConfigError(file, `La tarjeta #${i + 1} no tiene "palabra".`);
@@ -322,6 +329,43 @@ function parseDeEspaldas(file: string, base: BaseConfig, raw: Raw): DeEspaldasCo
   };
 }
 
+function accionPie(v: unknown): AccionPie {
+  const a = (str(v) ?? '').toLowerCase();
+  if (a.includes('mano')) return 'levantar-mano';
+  if (a.startsWith('mov')) return 'moverse';
+  return 'pararse';
+}
+
+function parseMePongoDePie(file: string, base: BaseConfig, raw: Raw): MePongoDePieConfig {
+  const j = obj(raw.juego);
+  const cortesRaw = Array.isArray(j.cortes) ? j.cortes.map(Number) : [25, 50, 75];
+  const cortes = [...new Set(cortesRaw.filter((n) => Number.isFinite(n) && n > 0 && n < 100))].sort((a, b) => a - b);
+  if (cortes.length === 0 || cortes.length > 5) {
+    throw new ConfigError(file, '"cortes" debe tener entre 1 y 5 porcentajes entre 1 y 99, ej. [25, 50, 75].');
+  }
+  const afirmaciones: Afirmacion[] = questions(file, raw, 'afirmaciones').map((a, i) => ({
+    texto: required(file, a, 'texto', i),
+    imagen: str(a.imagen),
+    categoria: str(a.categoria),
+    dato: str(a.dato),
+    bonus: bonus(a.bonus),
+  }));
+  return {
+    ...base,
+    tipo: 'me-pongo-de-pie',
+    juego: {
+      accion: accionPie(j.accion),
+      participantes: Math.max(0, Math.round(num(j.participantes, 0))),
+      prediccion: bool(j.prediccion, true),
+      cortes,
+      puntos_por_acierto: num(j.puntos_por_acierto, 10),
+      resumen_final: bool(j.resumen_final, true),
+      aleatorio: bool(j.aleatorio, false),
+    },
+    afirmaciones,
+  };
+}
+
 function parseFile(path: string, text: string): GameConfig {
   const file = path.split('/').pop()!;
   let raw: Raw;
@@ -340,6 +384,8 @@ function parseFile(path: string, text: string): GameConfig {
       return parsePasaBola(file, base, raw);
     case 'de-espaldas':
       return parseDeEspaldas(file, base, raw);
+    case 'me-pongo-de-pie':
+      return parseMePongoDePie(file, base, raw);
   }
 }
 
@@ -363,9 +409,12 @@ export const GAME_LABELS: Record<GameType, { nombre: string; emoji: string }> = 
   alternativas: { nombre: 'Desafío de alternativas', emoji: '🏆' },
   'pasa-la-bola': { nombre: 'Pasa la bola', emoji: '⚽' },
   'de-espaldas': { nombre: 'De espaldas', emoji: '🙈' },
+  'me-pongo-de-pie': { nombre: 'Me pongo de pie si…', emoji: '🧍' },
 };
 
 /** Texto del menú: "12 preguntas" / "20 tarjetas" */
 export function itemCount(g: GameConfig): string {
-  return g.tipo === 'de-espaldas' ? `${g.tarjetas.length} tarjetas` : `${g.preguntas.length} preguntas`;
+  if (g.tipo === 'de-espaldas') return `${g.tarjetas.length} tarjetas`;
+  if (g.tipo === 'me-pongo-de-pie') return `${g.afirmaciones.length} frases`;
+  return `${g.preguntas.length} preguntas`;
 }

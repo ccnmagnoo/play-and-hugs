@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion, useIsPresent, type Variants } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { isMuted, onMuteChange, play, setMuted, unlockAudio } from '../../lib/sound';
 import type { BaseConfig, Bonus } from '../../lib/types';
@@ -213,7 +213,9 @@ export function StartScreen({
   onStart: () => void;
   stats: string;
 }) {
-  useKeys({ Enter: onStart, ' ': onStart });
+  // Mientras la pantalla sale (animación), ya no debe responder al teclado
+  const isPresent = useIsPresent();
+  useKeys(isPresent ? { Enter: onStart, ' ': onStart } : {});
   return (
     <Screen className="start-screen">
       {config.logos.length > 0 && (

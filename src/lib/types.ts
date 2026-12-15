@@ -1,4 +1,4 @@
-export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola' | 'de-espaldas';
+export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola' | 'de-espaldas' | 'me-pongo-de-pie';
 
 export interface Tema {
   /** Color principal del fondo/degradado */
@@ -140,4 +140,34 @@ export interface DeEspaldasConfig extends BaseConfig {
   tarjetas: Tarjeta[];
 }
 
-export type GameConfig = RoscoConfig | AlternativasConfig | PasaBolaConfig | DeEspaldasConfig;
+export type AccionPie = 'pararse' | 'levantar-mano' | 'moverse';
+
+export interface Afirmacion {
+  texto: string;
+  imagen?: string;
+  /** Agrupa las frases en el resumen final */
+  categoria?: string;
+  /** Dato que conecta la frase con la charla; se muestra al revelar */
+  dato?: string;
+  bonus: Bonus;
+}
+
+export interface MePongoDePieConfig extends BaseConfig {
+  tipo: 'me-pongo-de-pie';
+  juego: {
+    accion: AccionPie;
+    /** Personas en la sala (0 = se pregunta al comenzar) */
+    participantes: number;
+    /** Los equipos predicen qué parte del grupo se parará */
+    prediccion: boolean;
+    /** Cortes en % que definen los rangos de la predicción, ej. [25, 50, 75] */
+    cortes: number[];
+    puntos_por_acierto: number;
+    /** Muestra al final el perfil del grupo ordenado por porcentaje */
+    resumen_final: boolean;
+    aleatorio: boolean;
+  };
+  afirmaciones: Afirmacion[];
+}
+
+export type GameConfig = RoscoConfig | AlternativasConfig | PasaBolaConfig | DeEspaldasConfig | MePongoDePieConfig;
