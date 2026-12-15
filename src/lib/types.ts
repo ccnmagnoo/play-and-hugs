@@ -1,4 +1,4 @@
-export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola';
+export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola' | 'de-espaldas';
 
 export interface Tema {
   /** Color principal del fondo/degradado */
@@ -108,4 +108,36 @@ export interface PasaBolaConfig extends BaseConfig {
   preguntas: PasaBolaQuestion[];
 }
 
-export type GameConfig = RoscoConfig | AlternativasConfig | PasaBolaConfig;
+export type ModoEspaldas = 'describir' | 'mimica' | 'una-palabra';
+
+export interface Tarjeta {
+  palabra: string;
+  imagen?: string;
+  /** Palabras que no se pueden decir al dar pistas */
+  prohibidas: string[];
+  /** Dato curioso que aparece tras el acierto */
+  dato?: string;
+  /** Modo de esta tarjeta (si no, el del juego) */
+  modo: ModoEspaldas;
+  bonus: Bonus;
+}
+
+export interface DeEspaldasConfig extends BaseConfig {
+  tipo: 'de-espaldas';
+  juego: {
+    segundos_por_ronda: number;
+    modo: ModoEspaldas;
+    puntos_por_acierto: number;
+    /** Puntos que se restan al decir una palabra prohibida */
+    penalizacion_tabu: number;
+    /** Cuántas tarjetas se pueden pasar por ronda */
+    pasadas_por_ronda: number;
+    /** Rondas que juega cada equipo */
+    rondas_por_equipo: number;
+    /** Mezcla las tarjetas al iniciar */
+    aleatorio: boolean;
+  };
+  tarjetas: Tarjeta[];
+}
+
+export type GameConfig = RoscoConfig | AlternativasConfig | PasaBolaConfig | DeEspaldasConfig;

@@ -6,6 +6,9 @@ import type {
   AlternativasQuestion,
   BaseConfig,
   Bonus,
+  DeEspaldasConfig,
+  ModoEspaldas,
+  Tarjeta,
   GameConfig,
   GameType,
   PasaBolaConfig,
@@ -44,12 +47,16 @@ const TYPE_ALIASES: Record<string, GameType> = {
   'pasa-la-pelota': 'pasa-la-bola',
   'pasa-pelota': 'pasa-la-bola',
   pasabola: 'pasa-la-bola',
+  'de-espaldas': 'de-espaldas',
+  espaldas: 'de-espaldas',
+  tabu: 'de-espaldas',
 };
 
 const DEFAULT_THEMES: Record<GameType, Omit<Tema, 'fondo'>> = {
   rosco: { primario: '#1d4ed8', secundario: '#7c3aed', acento: '#facc15', iconos: true },
   alternativas: { primario: '#0f766e', secundario: '#1e3a8a', acento: '#f97316', iconos: true },
   'pasa-la-bola': { primario: '#db2777', secundario: '#f59e0b', acento: '#22d3ee', iconos: true },
+  'de-espaldas': { primario: '#ea580c', secundario: '#be123c', acento: '#a3e635', iconos: true },
 };
 
 const str = (v: unknown): string | undefined =>
@@ -104,7 +111,7 @@ function parseBase(file: string, raw: Raw): BaseConfig {
   if (!tipo) {
     throw new ConfigError(
       file,
-      `"tipo" debe ser "rosco", "alternativas" o "pasa-la-bola" (recibido: "${raw.tipo ?? ''}").`,
+      `"tipo" debe ser "rosco", "alternativas", "pasa-la-bola" o "de-espaldas" (recibido: "${raw.tipo ?? ''}").`,
     );
   }
   const titulo = str(raw.titulo);
@@ -274,6 +281,47 @@ function parsePasaBola(file: string, base: BaseConfig, raw: Raw): PasaBolaConfig
   };
 }
 
+function modoEspaldas(v: unknown, def: ModoEspaldas): ModoEspaldas {
+  const m = (str(v) ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+  if (m.startsWith('mim')) return 'mimica';
+  if (m.startsWith('una') || m === 'palabra') return 'una-palabra';
+  if (m.startsWith('desc')) return 'describir';
+  return def;
+}
+
+function parseDeEspaldas(file: string, base: BaseConfig, raw: Raw): DeEspaldasConfig {
+  const j = obj(raw.juego);
+  const modo = modoEspaldas(j.modo, 'describir');
+  const list = Array.isArray(raw.tarjetas) ? raw.tarjetas.map(obj) : [];
+  if (list.length === 0) throw new ConfigError(file, 'Debe definir al menos una tarjeta con [[tarjetas]].');
+  const tarjetas: Tarjeta[] = list.map((t, i) => {
+    const palabra = str(t.palabra);
+    if (!palabra) throw new ConfigError(file, `La tarjeta #${i + 1} no tiene "palabra".`);
+    return {
+      palabra,
+      imagen: str(t.imagen),
+      prohibidas: strArr(t.prohibidas),
+      dato: str(t.dato),
+      modo: modoEspaldas(t.modo, modo),
+      bonus: bonus(t.bonus),
+    };
+  });
+  return {
+    ...base,
+    tipo: 'de-espaldas',
+    juego: {
+      segundos_por_ronda: Math.max(10, num(j.segundos_por_ronda, 60)),
+      modo,
+      puntos_por_acierto: num(j.puntos_por_acierto, 10),
+      penalizacion_tabu: Math.max(0, num(j.penalizacion_tabu, 5)),
+      pasadas_por_ronda: Math.max(0, num(j.pasadas_por_ronda, 3)),
+      rondas_por_equipo: Math.max(1, Math.round(num(j.rondas_por_equipo, 1))),
+      aleatorio: bool(j.aleatorio, true),
+    },
+    tarjetas,
+  };
+}
+
 function parseFile(path: string, text: string): GameConfig {
   const file = path.split('/').pop()!;
   let raw: Raw;
@@ -290,6 +338,8 @@ function parseFile(path: string, text: string): GameConfig {
       return parseAlternativas(file, base, raw);
     case 'pasa-la-bola':
       return parsePasaBola(file, base, raw);
+    case 'de-espaldas':
+      return parseDeEspaldas(file, base, raw);
   }
 }
 
@@ -312,4 +362,10 @@ export const GAME_LABELS: Record<GameType, { nombre: string; emoji: string }> = 
   rosco: { nombre: 'Rosco del abecedario', emoji: '♻️' },
   alternativas: { nombre: 'Desafío de alternativas', emoji: '🏆' },
   'pasa-la-bola': { nombre: 'Pasa la bola', emoji: '⚽' },
+  'de-espaldas': { nombre: 'De espaldas', emoji: '🙈' },
 };
+
+/** Texto del menú: "12 preguntas" / "20 tarjetas" */
+export function itemCount(g: GameConfig): string {
+  return g.tipo === 'de-espaldas' ? `${g.tarjetas.length} tarjetas` : `${g.preguntas.length} preguntas`;
+}

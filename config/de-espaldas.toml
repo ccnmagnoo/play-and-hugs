@@ -1,0 +1,129 @@
+# ============================================================
+#  DE ESPALDAS  (tipo = "de-espaldas")
+#  Un voluntario se para de espaldas a la pantalla, de cara al público.
+#  La pantalla muestra una palabra y su equipo le da pistas sin decirla
+#  (ni las palabras prohibidas) o con mímica. ¡Ganan los que más adivinan!
+# ============================================================
+tipo = "de-espaldas"
+titulo = "De Espaldas"
+subtitulo = "Edición Energía"
+descripcion = "Todos ven la palabra… ¡menos quien tiene que adivinarla!"
+logos = ["/img/logo-demo.svg"]
+orden = 5
+equipos = ["Equipo Rayo", "Equipo Hoja"]
+instrucciones = [
+  "Un voluntario se para de espaldas a la pantalla, mirando al público.",
+  "Su equipo le da pistas sin decir la palabra ni las palabras prohibidas.",
+  "Enter = acierto · Espacio = pasa · X = dijeron una palabra prohibida · Esc = pausa.",
+]
+
+[tema]
+primario = "#ea580c"
+secundario = "#be123c"
+acento = "#a3e635"
+
+[juego]
+segundos_por_ronda = 60
+modo = "describir"       # describir | mimica | una-palabra
+puntos_por_acierto = 10
+penalizacion_tabu = 5    # puntos que resta decir una palabra prohibida
+pasadas_por_ronda = 3
+rondas_por_equipo = 2
+aleatorio = true         # mezcla las tarjetas
+
+[[tarjetas]]
+palabra = "Panel solar"
+imagen = "/img/panel.svg"
+prohibidas = ["Sol", "Techo", "Energía", "Eléctrica"]
+dato = "Transforma la luz del sol en electricidad."   # opcional, sale tras el acierto
+
+[[tarjetas]]
+palabra = "Andar en bicicleta"
+imagen = "/img/bici.svg"
+modo = "mimica"          # opcional: cambia el modo solo en esta tarjeta
+bonus = 2
+
+[[tarjetas]]
+palabra = "Refrigerador"
+imagen = "/img/refrigerador.svg"
+prohibidas = ["Frío", "Cocina", "Comida", "Hielo"]
+dato = "Es uno de los aparatos que más energía consume en casa porque funciona día y noche."
+
+[[tarjetas]]
+palabra = "Gas licuado"
+imagen = "/img/gas-licuado.svg"
+prohibidas = ["Balón", "Cilindro", "Cocinar", "Calefont"]
+
+[[tarjetas]]
+palabra = "Consumo vampiro"
+imagen = "/img/vampiro.svg"
+prohibidas = ["Drácula", "Colmillos", "Enchufe", "Apagado"]
+dato = "Los aparatos enchufados en espera pueden gastar hasta un 10% de la boleta."
+bonus = 3
+
+[[tarjetas]]
+palabra = "Ampolleta LED"
+imagen = "/img/ampolleta-led.svg"
+prohibidas = ["Luz", "Foco", "Ahorro", "Lámpara"]
+
+[[tarjetas]]
+palabra = "Aerogenerador"
+imagen = "/img/turbina.svg"
+prohibidas = ["Viento", "Molino", "Aspas", "Eólica"]
+
+[[tarjetas]]
+palabra = "Celular"
+imagen = "/img/celular.svg"
+prohibidas = ["Teléfono", "Llamar", "Batería", "Pantalla"]
+
+[[tarjetas]]
+palabra = "Lavar la ropa"
+imagen = "/img/lavadora.svg"
+modo = "mimica"
+
+[[tarjetas]]
+palabra = "Medidor de luz"
+imagen = "/img/medidor.svg"
+prohibidas = ["Boleta", "Kilowatt", "Número", "Consumo"]
+
+[[tarjetas]]
+palabra = "Auto eléctrico"
+imagen = "/img/electrolinera.svg"
+prohibidas = ["Batería", "Enchufe", "Cargar", "Bencina"]
+
+[[tarjetas]]
+palabra = "Hervidor"
+imagen = "/img/hervidor.svg"
+prohibidas = ["Agua", "Té", "Café", "Caliente"]
+
+[[tarjetas]]
+palabra = "Apagar la luz"
+imagen = "/img/ampolleta.svg"
+modo = "mimica"
+
+[[tarjetas]]
+palabra = "Torre de alta tensión"
+imagen = "/img/torre-electrica.svg"
+prohibidas = ["Cables", "Electricidad", "Poste", "Metal"]
+
+[[tarjetas]]
+palabra = "Hidrógeno verde"
+imagen = "/img/hidrogeno-verde.svg"
+modo = "una-palabra"
+prohibidas = ["Gas", "Combustible", "Agua", "Limpio"]
+bonus = 2
+
+[[tarjetas]]
+palabra = "Calefont"
+imagen = "/img/calefont.svg"
+prohibidas = ["Ducha", "Agua", "Caliente", "Gas"]
+
+[[tarjetas]]
+palabra = "Televisor"
+imagen = "/img/television.svg"
+prohibidas = ["Tele", "Pantalla", "Ver", "Canal"]
+
+[[tarjetas]]
+palabra = "Tiritar de frío"
+imagen = "/img/termometro.svg"
+modo = "mimica"

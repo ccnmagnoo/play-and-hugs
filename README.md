@@ -7,6 +7,7 @@ Plataforma web (Astro + React + TypeScript) con tres dinámicas grupales para pr
 | `rosco`          | Rueda del abecedario: una definición por letra, con letras bonus x2/x3 |
 | `alternativas`   | 10–15 preguntas con 4 alternativas, escalera de puntos y comodín 50:50 |
 | `pasa-la-bola`   | Suena la música, se detiene al azar (15–35 s) y quien tiene la bola responde |
+| `de-espaldas`    | Un voluntario de espaldas a la pantalla adivina la palabra con pistas de su equipo (60 s por ronda) |
 
 > También se aceptan los alias `pasapalabra`, `millonario` y `pasa-pelota` en `tipo`.
 
@@ -32,6 +33,7 @@ Si un TOML tiene un error, la compilación se detiene con un mensaje que indica 
 | **Rosco:** `Espacio`/`P` pasa · `X` error · `R` ver respuesta · `Esc` pausa |
 | **Alternativas:** `1-4` o `A-D` responder · `H` comodín 50:50 |
 | **Pasa la bola:** `S` detener música ya · `R` ver respuesta · `X` error |
+| **De espaldas:** `Enter` acierto · `Espacio` pasa · `X` dijeron una palabra prohibida (resta) · `Esc` pausa |
 
 Con `equipos`, haz clic en el marcador de un equipo (barra superior) para elegir quién responde.
 
@@ -116,6 +118,37 @@ respuesta = "Apagar luces..."   # opcional
 # correcta = 2
 ```
 
+### `de-espaldas`
+
+Un voluntario se para **de espaldas a la pantalla**, mirando al público. La pantalla muestra la palabra, su imagen
+y las palabras prohibidas: todos la ven menos él. Su equipo le da pistas (o hace mímica) y suman los que más
+adivinan en el tiempo. Con `equipos`, los turnos rotan solos entre equipos.
+
+```toml
+[juego]
+segundos_por_ronda = 60
+modo = "describir"       # describir | mimica | una-palabra
+puntos_por_acierto = 10
+penalizacion_tabu = 5    # se resta con X
+pasadas_por_ronda = 3
+rondas_por_equipo = 2
+aleatorio = true
+
+[[tarjetas]]
+palabra = "Panel solar"
+imagen = "/img/panel.svg"
+prohibidas = ["Sol", "Techo", "Energía", "Eléctrica"]
+dato = "Transforma la luz del sol en electricidad."   # opcional, sale tras el acierto
+
+[[tarjetas]]
+palabra = "Andar en bicicleta"
+imagen = "/img/bici.svg"
+modo = "mimica"          # opcional: cambia el modo solo en esta tarjeta
+bonus = 2
+```
+
+Las tarjetas acertadas o con tabú salen del mazo; las pasadas vuelven al final. Si se acaban las tarjetas, el juego termina.
+
 ## Imágenes incluidas
 
 `public/img/` trae ilustraciones del área energética listas para usar: gas licuado, reloj, reloj de arena, clima,
@@ -153,6 +186,6 @@ config/                 ← un .toml por juego
 public/img/             ← imágenes de ejemplo y logos
 src/lib/config.ts       ← lectura y validación de los TOML
 src/lib/sound.ts        ← efectos y música
-src/components/games/   ← Rosco, Alternativas, PasaLaBola (+ games.css)
+src/components/games/   ← Rosco, Alternativas, PasaLaBola, DeEspaldas (+ games.css)
 src/components/common/  ← fondo, transiciones, marcador, pantallas inicio/final
 ```

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getGames, GAME_LABELS } from '../lib/config';
+import { getGames, GAME_LABELS, itemCount } from '../lib/config';
 
 const games = getGames();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                   {g.subtitulo && <span class="card-sub">{g.subtitulo}</span>}
                   {g.descripcion && <span class="card-desc">{g.descripcion}</span>}
                   <span class="card-meta">
-                    {g.preguntas.length} preguntas
+                    {itemCount(g)}
                     <span class="card-play">Jugar ▶</span>
                   </span>
                 </a>
