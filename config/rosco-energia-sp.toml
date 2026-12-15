@@ -28,7 +28,7 @@ penalizacion = 0          # puntos que resta un error
 letra = "A"
 pregunta = "Reduce pérdidas de calor en puertas y ventanas."
 respuesta = "Aislante térmico"
-imagen = "/img/turbina.svg"
+imagen = "/img/casa.svg"
 bonus = 2
 
 [[preguntas]]
