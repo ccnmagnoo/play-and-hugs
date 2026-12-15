@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { play } from '../../lib/sound';
 import type { RoscoConfig } from '../../lib/types';
-import QuestionImage from '../common/QuestionImage';
+import CoinImage from '../common/CoinImage';
 import {
   BonusBadge,
   BurstOverlay,
@@ -73,6 +73,7 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
     const next = [...status];
     next[current] = s;
     setStatus(next);
+    if (s !== 'passed') setRevealed(true);
     if (s === 'ok') {
       const pts = puntos_por_acierto * q.bonus;
       score.add(pts);
@@ -209,8 +210,9 @@ export default function Rosco({ config, homeHref }: { config: RoscoConfig; homeH
                       exit={{ scale: 0, rotate: 180, opacity: 0 }}
                       transition={{ type: 'spring', stiffness: 200, damping: 18 }}
                     >
-                      <QuestionImage
+                      <CoinImage
                         src={q.imagen}
+                        revealed={revealed}
                         size='min(36vh, 24vw)'
                         fallback={q.letra}
                       />

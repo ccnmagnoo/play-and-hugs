@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { play } from '../../lib/sound';
 import type { AlternativasConfig } from '../../lib/types';
-import QuestionImage from '../common/QuestionImage';
+import CoinImage from '../common/CoinImage';
 import {
   BonusBadge,
   BurstOverlay,
@@ -226,7 +226,7 @@ export default function Alternativas({ config, homeHref }: { config: Alternativa
                   <motion.div
                     variants={{ initial: { scale: 0, rotate: -90 }, animate: { scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 160, damping: 14 } } }}
                   >
-                    <QuestionImage src={q.imagen} size="min(30vh, 22vw)" fallback="❓" />
+                    <CoinImage src={q.imagen} revealed={revealed} size="min(30vh, 22vw)" />
                   </motion.div>
                   <motion.div
                     className="alt-question glass"
