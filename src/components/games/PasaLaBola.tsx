@@ -292,7 +292,7 @@ export default function PasaLaBola({ config, homeHref }: { config: PasaBolaConfi
             <Screen key={`q-${idx}`} className="pb-question">
               <div className="pb-q-layout">
                 <motion.div variants={{ initial: { scale: 0, rotate: 120 }, animate: { scale: 1, rotate: 0, transition: { type: 'spring', stiffness: 140, damping: 14 } } }}>
-                  <QuestionImage src={q.imagen} size="min(42vh, 32vw)" fallback="❓" />
+                  <CoinImage src={q.imagen} revealed={revealed} size="min(42vh, 32vw)" />
                 </motion.div>
                 <motion.div className="pb-q-card glass" variants={itemVariants}>
                   <div className="alt-q-head">
@@ -378,6 +378,31 @@ export default function PasaLaBola({ config, homeHref }: { config: PasaBolaConfi
 function songName(url: string) {
   const f = decodeURIComponent(url.split('/').pop() ?? '').replace(/\.[a-z0-9]+$/i, '');
   return f.replace(/[_-]+/g, ' ').trim();
+}
+
+/**
+ * Moneda de dos caras: muestra una interrogación mientras se responde y,
+ * al revelar el resultado, gira como moneda (2 vueltas) hasta mostrar la imagen.
+ */
+function CoinImage({ src, revealed, size }: { src?: string; revealed: boolean; size: string }) {
+  const flip = !!src && revealed;
+  return (
+    <div className="pb-coin" style={{ width: size }}>
+      <motion.div
+        className="pb-coin-inner"
+        initial={false}
+        animate={{ rotateY: flip ? 900 : 0, scale: flip ? [1, 1.15, 1] : 1 }}
+        transition={{ duration: flip ? 1.4 : 0, ease: [0.25, 0.8, 0.3, 1] }}
+      >
+        <div className="pb-coin-face">
+          <QuestionImage size={size} fallback="❓" />
+        </div>
+        <div className="pb-coin-face back">
+          <QuestionImage src={src} size={size} fallback="❓" />
+        </div>
+      </motion.div>
+    </div>
+  );
 }
 
 /** Bola de colores en SVG */
