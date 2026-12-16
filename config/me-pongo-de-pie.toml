@@ -10,7 +10,7 @@ titulo = "Me pongo de pie si…"
 subtitulo = "¿Cómo usamos la energía?"
 descripcion = "Descubramos qué tenemos en común. ¡Nadie se equivoca!"
 logos = ["/img/logo-demo.svg"]
-orden = 6
+orden = 8
 equipos = ["Equipo Sol", "Equipo Viento", "Equipo Tierra","Equipo Agua"]   # opcional: compiten prediciendo
 instrucciones = [
   "Leemos la frase: quien se identifica, se pone de pie.",

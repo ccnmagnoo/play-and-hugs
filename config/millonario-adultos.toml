@@ -7,7 +7,7 @@ titulo = "Quien Quiere ser Millonario/a"
 subtitulo = "Adultos · por equipos"
 descripcion = "Elijan la alternativa correcta y suban la escalera de puntos."
 logos = ["/img/logo-demo.svg"]
-orden = 2
+orden = 1
 # Opcional: si defines equipos, aparecen marcadores por equipo.
 # Haz clic en un equipo en la barra superior para elegir quién responde.
 equipos = ["Equipo Sol", "Equipo Viento"]

@@ -3,7 +3,7 @@ titulo = "Quien Quiere ser Millonario/a"
 subtitulo = "Niños y niñas"
 descripcion = "¡Preguntas fáciles para pequeños expertos en energía!"
 logos = ["/img/logo-demo.svg", "/img/logo-demo-2.svg"]
-orden = 3
+orden = 2
 
 [tema]
 primario = "#7c3aed"

@@ -16,7 +16,7 @@ titulo = "Quien Quiere ser Millonario/a"
 subtitulo = "Hospitales Verdes · Equipos de salud"
 descripcion = "Energía, clima y salud: ¿cuánto sabe tu equipo sobre un hospital más verde?"
 logos = ["/img/logo-demo.svg"]
-orden = 7
+orden = 3
 # Equipos sugeridos por servicio; cámbialos según quiénes asistan al taller.
 equipos = ["Equipo Jeringa", "Equipo Nocturno", "Trauma Team" ]
 instrucciones = [

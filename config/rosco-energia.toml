@@ -7,7 +7,7 @@ titulo = "Pasa Palabra"
 subtitulo = "Tecnologías de Energía"
 descripcion = "Recorre el abecedario respondiendo preguntas sobre energía. ¡Las letras con estrella valen doble o triple!"
 logos = ["/img/logo-demo.svg", "/img/logo-demo-2.svg"]
-orden = 1
+orden = 4
 instrucciones = [
   "Leemos la definición y el grupo dice la palabra.",
   "Si no la saben, digan ¡PASA! y volveremos a esa letra.",

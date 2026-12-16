@@ -9,7 +9,7 @@ titulo = "De Espaldas"
 subtitulo = "Edición Energía"
 descripcion = "Todos ven la palabra… ¡menos quien tiene que adivinarla!"
 logos = ["/img/logo-demo.svg"]
-orden = 5
+orden = 7
 equipos = ["Equipo Rayo", "Equipo Hoja"]
 instrucciones = [
   "Un voluntario se para de espaldas a la pantalla, mirando al público.",

@@ -8,7 +8,7 @@ titulo = "Pasa la Bola Energética"
 subtitulo = "Para todas las edades"
 descripcion = "Pasen la bola mientras suena la música. Cuando se detenga, ¡quien la tenga responde!"
 logos = ["/img/logo-demo.svg"]
-orden = 4
+orden = 6
 instrucciones = [
   "Formen un círculo y pasen la bola mientras suena la música.",
   "Cuando la música se detenga, quien tenga la bola responde la pregunta.",
