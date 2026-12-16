@@ -1,4 +1,5 @@
 ---
+import Developer from '../components/common/Developer';
 import Base from '../layouts/Base.astro';
 import { getGames, GAME_LABELS, itemCount } from '../lib/config';
 
@@ -13,7 +14,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <header class="menu-head">
       <div class="menu-logo">⚡</div>
       <h1>Juegos &amp; Abrazos</h1>
-      <p>Elige una dinámica para comenzar la charla</p>
+      <p>Elige una dinámica para comenzar la charla 
+      </p>
+      <Developer name="Carlos" email="crcamposn@gmail.com"></Developer>
     </header>
 
     {
