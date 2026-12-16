@@ -26,9 +26,9 @@ instrucciones = [
 ]
 
 [tema]
-primario = "#047857"
-secundario = "#0e7490"
-acento = "#facc15"
+primario = "#08af80"
+secundario = "#def10b"
+acento = "#fa15b5"
 
 [juego]
 tiempo_por_pregunta = 40   # preguntas más largas: un poco más de tiempo para conversar
