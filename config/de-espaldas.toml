@@ -14,6 +14,7 @@ equipos = ["Equipo Rayo", "Equipo Hoja"]
 instrucciones = [
   "Un voluntario se para de espaldas a la pantalla, mirando al público.",
   "Su equipo le da pistas sin decir la palabra ni las palabras prohibidas.",
+  "No puedes indicar o mostrar el artefacto, ni usar gestos que lo representen.",
   "Enter = acierto · Espacio = pasa · X = dijeron una palabra prohibida · Esc = pausa.",
 ]
 
@@ -64,7 +65,7 @@ bonus = 3
 [[tarjetas]]
 palabra = "Ampolleta LED"
 imagen = "/img/ampolleta-led.svg"
-prohibidas = ["Luz", "Foco", "Ahorro", "Lámpara"]
+modo = "mimica"
 
 [[tarjetas]]
 palabra = "Aerogenerador"
@@ -88,13 +89,13 @@ prohibidas = ["Boleta", "Kilowatt", "Número", "Consumo"]
 
 [[tarjetas]]
 palabra = "Auto eléctrico"
-imagen = "/img/electrolinera.svg"
-prohibidas = ["Batería", "Enchufe", "Cargar", "Bencina"]
+imagen = "/img/auto.svg"
+prohibidas = ["Auto", "Vehículo", "Eléctrico", "Transporte", "Batería"]
 
 [[tarjetas]]
 palabra = "Hervidor"
 imagen = "/img/hervidor.svg"
-prohibidas = ["Agua", "Té", "Café", "Caliente"]
+prohibidas = ["Agua", "Té", "Café", "Caliente","Hervir"]
 
 [[tarjetas]]
 palabra = "Apagar la luz"
@@ -121,9 +122,9 @@ prohibidas = ["Ducha", "Agua", "Caliente", "Gas"]
 [[tarjetas]]
 palabra = "Televisor"
 imagen = "/img/television.svg"
-prohibidas = ["Tele", "Pantalla", "Ver", "Canal"]
+prohibidas = ["Tele", "Pantalla", "Ver", "Canal", "Programas"]
 
 [[tarjetas]]
-palabra = "Tiritar de frío"
+palabra = "Termómetro"
 imagen = "/img/termometro.svg"
 modo = "mimica"
