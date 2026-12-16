@@ -1,0 +1,101 @@
+# ============================================================
+#  ¿QUÉ DICE LA GENTE?  (tipo = "encuesta")
+#  Se adivina qué respondió la gente, no qué es lo correcto.
+#
+#  ⚠️ LOS PUNTOS DE ESTE EJEMPLO SON INVENTADOS.
+#  Reemplázalos con una encuesta real antes del evento:
+#    1. Haz un formulario rápido con estas preguntas (respuesta abierta).
+#    2. Pídele a 20 o 30 personas de tu público que lo respondan.
+#    3. Agrupa las respuestas parecidas y cuenta cuántas personas dijeron cada una.
+#    4. Deja las 4 o 5 más repetidas: "puntos" = número de personas.
+#  Así el juego queda con datos de tu propio público.
+# ============================================================
+tipo = "encuesta"
+titulo = "¿Qué dice la gente?"
+subtitulo = "Energía en la casa · por equipos"
+descripcion = "Le preguntamos a la gente… ¿adivinarán qué respondió?"
+logos = ["/img/logo-demo.svg"]
+orden = 7
+equipos = ["Equipo Sol", "Equipo Viento"]
+instrucciones = [
+  "Adivinen lo que respondió la mayoría, no lo que es «correcto».",
+  "Cada respuesta en el tablero suma sus puntos al pozo.",
+  "Con 3 errores, el otro equipo puede robar todo el pozo con una sola respuesta.",
+]
+
+[juego]
+errores_maximos = 3
+permitir_robo = true
+inicio = "alternar"        # alternar = parte un equipo distinto cada pregunta · primero · manual
+aleatorio = false
+
+# Cada respuesta: texto, puntos (personas que la dijeron) y sinonimos (opcional)
+# para encontrarla escribiendo lo que dijo el equipo. Máximo 8 por pregunta;
+# el tablero las ordena solas de la más a la menos popular.
+
+[[preguntas]]
+pregunta = "Nombra una forma de ahorrar energía en casa."
+imagen = "/img/ampolleta-led.svg"
+bonus = 2
+respuestas = [
+  { texto = "Apagar las luces", puntos = 40, sinonimos = ["apagar la luz", "luces"] },
+  { texto = "Usar ampolletas LED", puntos = 25, sinonimos = ["led", "ampolletas eficientes"] },
+  { texto = "Desenchufar el cargador", puntos = 18, sinonimos = ["desenchufar", "cargador", "desconectar"] },
+  { texto = "Lavadora a carga completa", puntos = 14, sinonimos = ["lavadora llena", "lavar"] },
+  { texto = "Ordenar el refrigerador", puntos = 10, sinonimos = ["refrigerador", "no abrir el refri", "refri"] },
+]
+
+[[preguntas]]
+pregunta = "Nombra un aparato que se deja enchufado todo el día."
+imagen = "/img/vampiro.svg"
+respuestas = [
+  { texto = "Refrigerador", puntos = 35, sinonimos = ["refri", "nevera"] },
+  { texto = "Televisor", puntos = 24, sinonimos = ["tele", "tv"] },
+  { texto = "Cargador del celular", puntos = 18, sinonimos = ["cargador", "celular"] },
+  { texto = "Microondas", puntos = 12, sinonimos = ["micro"] },
+  { texto = "Router del wifi", puntos = 8, sinonimos = ["wifi", "modem", "internet"] },
+]
+
+[[preguntas]]
+pregunta = "Nombra algo de tu casa que funcione con gas."
+imagen = "/img/gas-licuado.svg"
+respuestas = [
+  { texto = "Cocina", puntos = 45, sinonimos = ["la cocina", "cocinar"] },
+  { texto = "Calefont", puntos = 30, sinonimos = ["calefon", "agua caliente", "termo"] },
+  { texto = "Estufa", puntos = 15, sinonimos = ["calefaccion", "estufa a gas"] },
+  { texto = "Horno", puntos = 7 },
+]
+
+[[preguntas]]
+pregunta = "¿Qué es lo primero que haces cuando se corta la luz?"
+imagen = "/img/ampolleta.svg"
+respuestas = [
+  { texto = "Prender la linterna del celular", puntos = 38, sinonimos = ["linterna", "celular", "luz del celular"] },
+  { texto = "Buscar velas", puntos = 26, sinonimos = ["vela", "velas"] },
+  { texto = "Mirar si a los vecinos se les cortó", puntos = 16, sinonimos = ["vecinos", "mirar por la ventana", "ventana"] },
+  { texto = "Revisar el automático", puntos = 11, sinonimos = ["tablero", "automatico", "fusible", "breaker"] },
+  { texto = "Llamar a la compañía eléctrica", puntos = 6, sinonimos = ["llamar", "reclamar", "compania"] },
+]
+
+[[preguntas]]
+pregunta = "Nombra una energía renovable."
+imagen = "/img/sol.svg"
+respuestas = [
+  { texto = "Solar", puntos = 48, sinonimos = ["sol", "paneles solares", "fotovoltaica"] },
+  { texto = "Eólica", puntos = 30, sinonimos = ["viento", "eolica", "aerogenerador"] },
+  { texto = "Hidráulica", puntos = 12, sinonimos = ["agua", "hidroelectrica", "represa"] },
+  { texto = "Geotermia", puntos = 5, sinonimos = ["geotermica", "volcanes", "calor de la tierra"] },
+  { texto = "Mareomotriz", puntos = 3, sinonimos = ["mar", "olas", "mareas"] },
+]
+
+[[preguntas]]
+pregunta = "Nombra un aparato que consume mucha energía en invierno."
+imagen = "/img/estufa.svg"
+bonus = 3
+respuestas = [
+  { texto = "Estufa eléctrica", puntos = 42, sinonimos = ["estufa", "calefactor", "radiador", "estufa electrica"] },
+  { texto = "Hervidor", puntos = 20, sinonimos = ["tetera", "hervidor electrico"] },
+  { texto = "Secadora de ropa", puntos = 15, sinonimos = ["secadora"] },
+  { texto = "Ducha eléctrica", puntos = 10, sinonimos = ["ducha", "calefont electrico"] },
+  { texto = "Guatero eléctrico", puntos = 6, sinonimos = ["guatero", "frazada electrica", "cobertor electrico"] },
+]

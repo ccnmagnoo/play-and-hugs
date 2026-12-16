@@ -8,6 +8,7 @@ import Alternativas from './games/Alternativas';
 import PasaLaBola from './games/PasaLaBola';
 import DeEspaldas from './games/DeEspaldas';
 import MePongoDePie from './games/MePongoDePie';
+import Encuesta from './games/Encuesta';
 import './games/games.css';
 
 export default function GameApp({ config, homeHref }: { config: GameConfig; homeHref: string }) {
@@ -15,10 +16,14 @@ export default function GameApp({ config, homeHref }: { config: GameConfig; home
     const unlock = () => {
       unlockAudio();
       // Quita el foco del botón clicado para que Enter/Espacio no lo vuelvan a activar
-      setTimeout(() => (document.activeElement as HTMLElement | null)?.blur?.(), 0);
+      // (salvo un campo de texto, donde el presentador está escribiendo)
+      setTimeout(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (el && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') el.blur?.();
+      }, 0);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.repeat) return;
+      if (e.repeat || (e.target as HTMLElement)?.tagName === 'INPUT') return;
       if (e.key === 'f' || e.key === 'F') toggleFullscreen();
       if (e.key === 'm' || e.key === 'M') setMuted(!isMuted());
     };
@@ -48,6 +53,7 @@ export default function GameApp({ config, homeHref }: { config: GameConfig; home
       {config.tipo === 'pasa-la-bola' && <PasaLaBola config={config} homeHref={homeHref} />}
       {config.tipo === 'de-espaldas' && <DeEspaldas config={config} homeHref={homeHref} />}
       {config.tipo === 'me-pongo-de-pie' && <MePongoDePie config={config} homeHref={homeHref} />}
+      {config.tipo === 'encuesta' && <Encuesta config={config} homeHref={homeHref} />}
     </div>
   );
 }

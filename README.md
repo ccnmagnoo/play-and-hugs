@@ -9,6 +9,7 @@ Plataforma web (Astro + React + TypeScript) con tres dinámicas grupales para pr
 | `pasa-la-bola`   | Suena la música, se detiene al azar (15–35 s) y quien tiene la bola responde |
 | `de-espaldas`    | Un voluntario de espaldas a la pantalla adivina la palabra con pistas de su equipo (60 s por ronda) |
 | `me-pongo-de-pie` | Rompehielo: quien se identifica con la frase se pone de pie; los equipos predicen el % y un termómetro lo revela |
+| `encuesta`       | ¿Qué dice la gente?: adivinar las respuestas más populares de una encuesta; 3 errores y el otro equipo puede robar |
 
 > También se aceptan los alias `pasapalabra`, `millonario` y `pasa-pelota` en `tipo`.
 
@@ -36,6 +37,7 @@ Si un TOML tiene un error, la compilación se detiene con un mensaje que indica 
 | **Pasa la bola:** `S` detener música ya · `R` ver respuesta · `X` error |
 | **De espaldas:** `Enter` acierto · `Espacio` pasa · `X` dijeron una palabra prohibida (resta) · `Esc` pausa |
 | **Me pongo de pie:** `1-4` predicción del equipo activo · `↑/↓` contar (`Shift` = de 5 en 5) · `Enter` avanzar |
+| **¿Qué dice la gente?:** `1-8` revela una respuesta · `X` error · `/` escribir lo que dijo el equipo (`Enter` busca, `Esc` sale) · `Enter` cierra la ronda / siguiente pregunta |
 
 Con `equipos`, haz clic en el marcador de un equipo (barra superior) para elegir quién responde.
 
@@ -44,7 +46,7 @@ Con `equipos`, haz clic en el marcador de un equipo (barra superior) para elegir
 Campos comunes:
 
 ```toml
-tipo = "rosco"                 # rosco | alternativas | pasa-la-bola
+tipo = "rosco"                 # rosco | alternativas | pasa-la-bola | de-espaldas | me-pongo-de-pie | encuesta
 titulo = "Rosco de la Energía"
 subtitulo = "Versión niños"    # opcional: diferencia versiones del mismo juego
 descripcion = "Texto de la pantalla inicial"   # opcional
@@ -180,6 +182,41 @@ bonus = 2                # opcional
 - Un porcentaje justo en un corte (ej. 75 %) cuenta para el rango de arriba.
 - Durante el conteo, "+1 persona en la sala" ajusta el total si llega alguien.
 
+### `encuesta`
+
+Cada pregunta tiene un tablero con respuestas ocultas, de la más a la menos popular. El equipo que tiene el
+control dice respuestas: si está en el tablero se da vuelta y sus puntos van al pozo; si no, es un error.
+Con `errores_maximos` errores, el otro equipo puede **robar** todo el pozo con una sola respuesta.
+Se adivina qué diría la gente, no qué es lo correcto: pueden jugar niños, adultos y quien no sepa de energía.
+
+```toml
+[juego]
+errores_maximos = 3
+permitir_robo = true       # solo con 2 o más equipos
+inicio = "alternar"        # alternar (parte otro equipo cada pregunta) · primero · manual
+aleatorio = false
+
+[[preguntas]]
+pregunta = "Nombra una forma de ahorrar energía en casa."
+imagen = "/img/ampolleta-led.svg"
+bonus = 2                  # opcional: multiplica los puntos de la pregunta
+respuestas = [
+  { texto = "Apagar las luces", puntos = 40, sinonimos = ["apagar la luz"] },
+  { texto = "Usar ampolletas LED", puntos = 25, sinonimos = ["led"] },
+  { texto = "Desenchufar el cargador", puntos = 18 },
+]
+```
+
+- **De 1 a 8 respuestas** por pregunta; el tablero las ordena solo por `puntos`.
+- **`puntos` = personas que dieron esa respuesta.** Haz una encuesta abierta con 20 o 30 personas de tu público,
+  agrupa las respuestas parecidas y deja las 4 o 5 más repetidas.
+- **Buscar escribiendo:** el presentador escribe lo que dijo el equipo y el juego lo busca en `texto` y `sinonimos`.
+  No distingue tildes, mayúsculas, artículos ni plurales simples ("luces" = "luz"), y acepta la misma raíz
+  ("apagué" ≈ "apagar"). Si no la encuentra, no marca error: lo decide el presentador con `X`.
+- **El equipo que responde** se elige con `inicio`, o haciendo clic en su puntaje en la barra superior.
+- `Enter` en medio de una ronda la cierra y el equipo con el control se lleva el pozo. Al cerrar, se muestran
+  en gris las respuestas que nadie dijo.
+
 ## Imágenes incluidas
 
 `public/img/` trae ilustraciones del área energética listas para usar: gas licuado, reloj, reloj de arena, clima,
@@ -217,6 +254,6 @@ config/                 ← un .toml por juego
 public/img/             ← imágenes de ejemplo y logos
 src/lib/config.ts       ← lectura y validación de los TOML
 src/lib/sound.ts        ← efectos y música
-src/components/games/   ← Rosco, Alternativas, PasaLaBola, DeEspaldas, MePongoDePie (+ games.css)
+src/components/games/   ← Rosco, Alternativas, PasaLaBola, DeEspaldas, MePongoDePie, Encuesta (+ games.css)
 src/components/common/  ← fondo, transiciones, marcador, pantallas inicio/final
 ```

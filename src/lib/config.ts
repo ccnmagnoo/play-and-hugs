@@ -7,6 +7,10 @@ import type {
   BaseConfig,
   Bonus,
   DeEspaldasConfig,
+  EncuestaConfig,
+  InicioEncuesta,
+  PreguntaEncuesta,
+  RespuestaEncuesta,
   AccionPie,
   Afirmacion,
   MePongoDePieConfig,
@@ -56,6 +60,8 @@ const TYPE_ALIASES: Record<string, GameType> = {
   'me-pongo-de-pie': 'me-pongo-de-pie',
   'ponte-de-pie': 'me-pongo-de-pie',
   'de-pie': 'me-pongo-de-pie',
+  encuesta: 'encuesta',
+  'que-dice-la-gente': 'encuesta',
 };
 
 const DEFAULT_THEMES: Record<GameType, Omit<Tema, 'fondo'>> = {
@@ -64,6 +70,7 @@ const DEFAULT_THEMES: Record<GameType, Omit<Tema, 'fondo'>> = {
   'pasa-la-bola': { primario: '#db2777', secundario: '#f59e0b', acento: '#22d3ee', iconos: true },
   'de-espaldas': { primario: '#ea580c', secundario: '#be123c', acento: '#a3e635', iconos: true },
   'me-pongo-de-pie': { primario: '#0891b2', secundario: '#16a34a', acento: '#fde047', iconos: true },
+  encuesta: { primario: '#1e40af', secundario: '#9333ea', acento: '#fbbf24', iconos: true },
 };
 
 const str = (v: unknown): string | undefined =>
@@ -119,7 +126,7 @@ function parseBase(file: string, raw: Raw): BaseConfig {
   if (!tipo) {
     throw new ConfigError(
       file,
-      `"tipo" debe ser "rosco", "alternativas", "pasa-la-bola", "de-espaldas" o "me-pongo-de-pie" (recibido: "${raw.tipo ?? ''}").`,
+      `"tipo" debe ser "rosco", "alternativas", "pasa-la-bola", "de-espaldas", "me-pongo-de-pie" o "encuesta" (recibido: "${raw.tipo ?? ''}").`,
     );
   }
   const titulo = str(raw.titulo);
@@ -366,6 +373,45 @@ function parseMePongoDePie(file: string, base: BaseConfig, raw: Raw): MePongoDeP
   };
 }
 
+function inicioEncuesta(v: unknown): InicioEncuesta {
+  const a = (str(v) ?? '').toLowerCase();
+  if (a.startsWith('prim')) return 'primero';
+  if (a.startsWith('man') || a.startsWith('eleg')) return 'manual';
+  return 'alternar';
+}
+
+function parseEncuesta(file: string, base: BaseConfig, raw: Raw): EncuestaConfig {
+  const j = obj(raw.juego);
+  const preguntas: PreguntaEncuesta[] = questions(file, raw).map((q, i) => {
+    const pregunta = required(file, q, 'pregunta', i);
+    const list = Array.isArray(q.respuestas) ? q.respuestas.map(obj) : [];
+    if (list.length === 0 || list.length > 8) {
+      throw new ConfigError(file, `La pregunta #${i + 1} debe tener entre 1 y 8 "respuestas" (tiene ${list.length}).`);
+    }
+    const respuestas: RespuestaEncuesta[] = list.map((r, k) => {
+      const texto = str(r.texto);
+      if (!texto) throw new ConfigError(file, `La pregunta #${i + 1}, respuesta #${k + 1} no tiene "texto".`);
+      const puntos = num(r.puntos, NaN);
+      if (!(puntos > 0)) throw new ConfigError(file, `La pregunta #${i + 1}, respuesta "${texto}" necesita "puntos" mayor que 0.`);
+      return { texto, puntos: Math.round(puntos), sinonimos: strArr(r.sinonimos) };
+    });
+    // El tablero siempre va de la más a la menos popular
+    respuestas.sort((a, b) => b.puntos - a.puntos);
+    return { pregunta, imagen: str(q.imagen), bonus: bonus(q.bonus), respuestas };
+  });
+  return {
+    ...base,
+    tipo: 'encuesta',
+    juego: {
+      errores_maximos: Math.max(1, Math.round(num(j.errores_maximos, 3))),
+      permitir_robo: bool(j.permitir_robo, true),
+      inicio: inicioEncuesta(j.inicio),
+      aleatorio: bool(j.aleatorio, false),
+    },
+    preguntas,
+  };
+}
+
 function parseFile(path: string, text: string): GameConfig {
   const file = path.split('/').pop()!;
   let raw: Raw;
@@ -386,6 +432,8 @@ function parseFile(path: string, text: string): GameConfig {
       return parseDeEspaldas(file, base, raw);
     case 'me-pongo-de-pie':
       return parseMePongoDePie(file, base, raw);
+    case 'encuesta':
+      return parseEncuesta(file, base, raw);
   }
 }
 
@@ -410,11 +458,13 @@ export const GAME_LABELS: Record<GameType, { nombre: string; emoji: string }> = 
   'pasa-la-bola': { nombre: 'Pasa la bola', emoji: '⚽' },
   'de-espaldas': { nombre: 'De espaldas', emoji: '🙈' },
   'me-pongo-de-pie': { nombre: 'Me pongo de pie si…', emoji: '🧍' },
+  encuesta: { nombre: '¿Qué dice la gente?', emoji: '📋' },
 };
 
 /** Texto del menú: "12 preguntas" / "20 tarjetas" */
 export function itemCount(g: GameConfig): string {
   if (g.tipo === 'de-espaldas') return `${g.tarjetas.length} tarjetas`;
   if (g.tipo === 'me-pongo-de-pie') return `${g.afirmaciones.length} frases`;
+  if (g.tipo === 'encuesta') return `${g.preguntas.length} encuestas`;
   return `${g.preguntas.length} preguntas`;
 }

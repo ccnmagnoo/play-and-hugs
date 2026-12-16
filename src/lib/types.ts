@@ -1,4 +1,4 @@
-export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola' | 'de-espaldas' | 'me-pongo-de-pie';
+export type GameType = 'rosco' | 'alternativas' | 'pasa-la-bola' | 'de-espaldas' | 'me-pongo-de-pie' | 'encuesta';
 
 export interface Tema {
   /** Color principal del fondo/degradado */
@@ -170,4 +170,42 @@ export interface MePongoDePieConfig extends BaseConfig {
   afirmaciones: Afirmacion[];
 }
 
-export type GameConfig = RoscoConfig | AlternativasConfig | PasaBolaConfig | DeEspaldasConfig | MePongoDePieConfig;
+/** Qué equipo parte cada pregunta de la encuesta */
+export type InicioEncuesta = 'alternar' | 'primero' | 'manual';
+
+export interface RespuestaEncuesta {
+  texto: string;
+  /** Cuántas personas dieron esta respuesta en la encuesta */
+  puntos: number;
+  /** Otras formas de decirla, para buscarla escribiendo */
+  sinonimos: string[];
+}
+
+export interface PreguntaEncuesta {
+  pregunta: string;
+  imagen?: string;
+  bonus: Bonus;
+  /** Ordenadas de la más a la menos popular (1 a 8) */
+  respuestas: RespuestaEncuesta[];
+}
+
+export interface EncuestaConfig extends BaseConfig {
+  tipo: 'encuesta';
+  juego: {
+    /** Errores antes de perder el control del tablero */
+    errores_maximos: number;
+    /** Tras los errores, el otro equipo puede robar con una sola respuesta */
+    permitir_robo: boolean;
+    inicio: InicioEncuesta;
+    aleatorio: boolean;
+  };
+  preguntas: PreguntaEncuesta[];
+}
+
+export type GameConfig =
+  | RoscoConfig
+  | AlternativasConfig
+  | PasaBolaConfig
+  | DeEspaldasConfig
+  | MePongoDePieConfig
+  | EncuestaConfig;
